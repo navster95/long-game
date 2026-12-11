@@ -3,6 +3,7 @@ import { MISSION, money, pct, date as fmtDate } from '../../mission.js'
 import { today, short, STALE_DAYS, daysSince } from '../../derive.js'
 import { popXY } from '../../popover.js'
 import WealthChart from '../../WealthChart.jsx'
+import Books from '../../Books.jsx'
 import { Specimen, Ring, pe, HEADS } from './Flowers.jsx'
 import { BEDS, FLOWERS, stageOf, STAGE_WORD, seasonOf, flowerStates, colPos, vinePoints, vineY, daysLate, growthSince } from './garden.js'
 import './garden.css'
@@ -414,7 +415,8 @@ const Butterfly = () => (
   <svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><g className="wings"><path d="M17 13C10 2 2 3 3 10c1 5 9 5 14 3zM17 13C24 2 32 3 31 10c-1 5-9 5-14 3z" fill="var(--bf)" stroke="var(--ln)" strokeWidth=".8" /><path d="M17 13C11 20 6 24 9 21c4-1 7-4 8-8zM17 13c6 7 11 11 8 8-4-1-7-4-8-8z" fill="var(--bf2)" stroke="var(--ln)" strokeWidth=".8" /></g><path d="M17 8v12" stroke="var(--ln)" strokeWidth="1.200" /></svg>
 )
 
-const NAV = [['garden', 'The Garden'], ['learn', 'Herb Garden'], ['apply', 'Kitchen Garden'], ['side', 'Wildflower Meadow'], ['journal', 'Garden Journal'], ['harvest', 'The Harvest']]
+const NAV = [['garden', 'The Garden'], ['learn', 'Herb Garden'], ['apply', 'Kitchen Garden'], ['side', 'Wildflower Meadow'], ['journal', 'Garden Journal'], ['harvest', 'The Harvest'], ['books', 'Reading Nook']]
+const BOOK_LABELS = { eyebrow: 'Reading nook · books to grow into', title: 'The Reading Nook', sub: 'What to read next, in planting order, and which bed each book will feed.', add: 'Plant a book', queue: 'Planting order', next: 'Sow next', finished: 'Harvested', empty: 'The tray is empty. Plant the first book above.', noneFinished: 'Nothing harvested yet.' }
 
 export default function Garden({ m }) {
   const [view, setView] = useState('garden'), [filter, setFilter] = useState('active'), [openId, setOpenId] = useState(null)
@@ -470,6 +472,7 @@ export default function Garden({ m }) {
           {BEDS[view] && <Bed m={m} cat={view} filter={filter} setFilter={setFilter} openId={openId} setOpenId={setOpenId} setView={moveTo} onBloom={bloom} />}
           {view === 'journal' && <Journal m={m} go={go} />}
           {view === 'harvest' && <Harvest m={m} />}
+          {view === 'books' && <Books m={m} labels={BOOK_LABELS} />}
         </main>
       </div>
       <div className="sr" role="status" aria-live="polite">{say}</div>

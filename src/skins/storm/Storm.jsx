@@ -4,6 +4,7 @@ import { today, daysSince, STALE_DAYS, short, FLOOR } from '../../derive.js'
 import { popX } from '../../popover.js'
 import WealthChart from '../../WealthChart.jsx'
 import { SEALS, VOWS, powerFill, resolve, rival, sealFor, daysLate, fmtDate, crowVectors, FILAMENT } from './storm.js'
+import Books from '../../Books.jsx'
 import './storm.css'
 
 const useReduced = () => {
@@ -26,6 +27,7 @@ const ICONS = {
   apply: 'M5 19L19 5M15 5h4v4M3 21l2.500-2.500M6.500 14.500l3 3',
   side: 'M12 3a9 9 0 1 0 .01 0zM15.500 8.500l-2 5-5 2 2-5z',
   reckon: 'M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0zM8 21h8',
+  tome: 'M6 3h12v15H6a2 2 0 0 0 0 3h12M6 3v15M10 8h5M10 11h5',
   power: 'M12 2l8.500 5v10L12 22l-8.500-5V7zM13 7l-4 6h3l-1 4 4-6h-3z',
   check: 'M5 12.500l4.500 4.500L19 7',
   plus: 'M12 5v14M5 12h14',
@@ -583,7 +585,8 @@ function Power({ m }) {
 }
 
 /* ---------- shell ---------- */
-const NAV = [['cliff', 'The Cliff', 'Mission', 'cliff'], ['learn', 'Insight', 'Learn', 'learn'], ['apply', 'Precision', 'Apply', 'apply'], ['side', 'Wandering', 'Side Quests', 'side'], ['reck', 'Reckoning', 'Review', 'reckon'], ['power', 'Gathered Power', 'Wealth', 'power']]
+const NAV = [['cliff', 'The Cliff', 'Mission', 'cliff'], ['learn', 'Insight', 'Learn', 'learn'], ['apply', 'Precision', 'Apply', 'apply'], ['side', 'Wandering', 'Side Quests', 'side'], ['reck', 'Reckoning', 'Review', 'reckon'], ['power', 'Gathered Power', 'Wealth', 'power'], ['tomes', 'Lore', 'Books', 'tome']]
+const BOOK_LABELS = { eyebrow: 'Lore for the long road', title: 'Tomes of Power', sub: 'The order to read them in, and what each one lends to the fight.', add: 'Claim a tome', queue: 'Order of the storm', next: 'Draw next', finished: 'Absorbed', empty: 'No tomes gathered yet. Claim the first one above.', noneFinished: 'Nothing absorbed yet.' }
 const Emblem = () => (
   <svg className="emblem" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true" focusable="false">
     <path className="em-hex" d="M20 2l16 9v18l-16 9-16-9V11z" /><path className="em-bolt" d="M23 8l-9 14h7l-3 10 11-15h-7z" /><path className="em-moon" d="M30 7a5 5 0 1 0 3.500 7 4 4 0 0 1-3.500-7z" />
@@ -630,6 +633,7 @@ export default function Storm({ m }) {
         {(view === 'learn' || view === 'apply' || view === 'side') && <Path key={view} cat={view} m={m} openId={openId} setOpenId={setOpenId} onMove={setView} fulfil={fulfil} fulfilledId={fulfilledId} reduce={reduce} filter={filter} setFilter={setFilter} />}
         {view === 'reck' && <Reckoning m={m} go={go} fulfil={fulfil} />}
         {view === 'power' && <Power m={m} />}
+        {view === 'tomes' && <Books m={m} labels={BOOK_LABELS} />}
       </main>
       <div className="sr" role="status">{say}</div>
     </div>

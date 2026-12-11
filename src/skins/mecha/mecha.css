@@ -300,3 +300,42 @@
 }
 @media (max-width: 420px) { .skin-mecha .mods { grid-template-columns: minmax(0, 1fr); } }
 .skin-mecha .subs + .pnl { margin-top: 16px; }
+
+/* ---------- books (shared Books component, themed through --books-*) ---------- */
+.skin-mecha {
+  --books-ink: var(--text); --books-muted: var(--text-2); --books-surface: var(--panel); --books-line: var(--line-soft);
+  --books-accent: var(--accent); --books-accent-ink: var(--accent-ink); --books-danger: var(--danger);
+  --books-font: var(--font); --books-display-font: var(--mono); --books-radius: 0px; --books-shadow: var(--popover-shadow);
+}
+.skin-mecha .books .bk-eyebrow { font: 800 11px var(--mono); letter-spacing: .18em; color: var(--accent-text); }
+.skin-mecha .books .bk-eyebrow::before { content: ''; display: inline-block; width: 18px; height: 10px; margin-right: 8px; background: var(--accent); transform: skewX(-30deg); }
+.skin-mecha .books .bk-h1 { font: 900 italic clamp(26px, 3.4vw, 38px)/1.05 var(--font); letter-spacing: .04em; text-transform: uppercase; transform: skewX(-6deg); transform-origin: left; }
+.skin-mecha .books .bk-sub { font-family: var(--mono); font-size: 13px; }
+.skin-mecha .books .bk-h2, .skin-mecha .books .bk-fin { font: 900 italic 13px var(--font); letter-spacing: .18em; color: var(--accent-text); }
+.skin-mecha .books .bk-h2::after { background: none; height: 0; border-top: 1.5px dashed var(--line-soft); }
+.skin-mecha .books :is(.bk-card, .bk-row, .bk-empty) { border: 0; box-shadow: inset 0 0 0 1.5px var(--line); border-radius: 0; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
+.skin-mecha .books .bk-empty { box-shadow: inset 0 0 0 1.5px var(--line-soft); }
+.skin-mecha .books .bk-row { border-left: 5px solid var(--accent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--line) 55%, transparent); }
+.skin-mecha .books .bk-row:is(:hover, :focus-within) { background: var(--hov); box-shadow: inset 0 0 0 2px var(--hov-line); }
+.skin-mecha .books .bk-row.lifted { clip-path: none; background: var(--panel-2); border: 2px solid var(--accent); box-shadow: var(--popover-shadow); }
+.skin-mecha .books .bk-slot { border-radius: 0; border: 2px dashed var(--accent); background: var(--hov); }
+.skin-mecha .books .bk-num { font: 800 15px/1 var(--mono); color: var(--accent-text); }
+.skin-mecha .books .bk-num::before { content: '#'; opacity: .6; }
+.skin-mecha .books .bk-t { font-weight: 800; letter-spacing: .02em; }
+.skin-mecha .books .bk-next { border-radius: 0; font: 800 10.5px/18px var(--mono); letter-spacing: .12em; clip-path: polygon(6px 0, 100% 0, 100% 100%, 0 100%, 0 6px); padding: 0 10px 0 12px; }
+.skin-mecha .books .bk-btn { border: 0; border-radius: 0; box-shadow: inset 0 0 0 1.5px var(--line); background: var(--panel-2); font: 900 12.5px var(--font); letter-spacing: .1em; text-transform: uppercase; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
+.skin-mecha .books .bk-btn:hover:not(:disabled) { background: var(--hov); box-shadow: inset 0 0 0 2px var(--hov-line); }
+.skin-mecha .books .bk-btn.primary { background: var(--accent); color: var(--accent-ink); }
+.skin-mecha .books .bk-btn.primary:hover:not(:disabled) { background: var(--accent); filter: brightness(1.12); box-shadow: inset 0 0 0 2px var(--line); }
+.skin-mecha .books .bk-btn.danger { box-shadow: inset 0 0 0 1.5px var(--danger); }
+.skin-mecha .books .bk-btn.danger:hover:not(:disabled) { background: var(--danger); color: #fff; }
+.skin-mecha .books :is(.bk-field, .bk-chipbox) :is(input.bk-in, textarea.bk-in), .skin-mecha .books .bk-chipbox { background: var(--field); border: 1.5px solid var(--line-soft); border-radius: 0; font-family: var(--font); }
+.skin-mecha .books .bk-chipbox input.bk-in, .skin-mecha .books .bk-chipbox input.bk-in:is(:hover, :focus) { border: 0; background: none; }
+.skin-mecha .books :is(.bk-field, .bk-chipbox) :is(input.bk-in, textarea.bk-in):hover, .skin-mecha .books .bk-chipbox:hover { border-color: var(--hov-line); }
+.skin-mecha .books .bk-field > span, .skin-mecha .books .bk-field > label { font: 800 11px var(--mono); letter-spacing: .12em; }
+.skin-mecha .books .bk-chip { border-radius: 0; border: 1.5px solid var(--line-soft); background: transparent; font-weight: 700; }
+.skin-mecha .books button.bk-chip[aria-pressed='true'] { background: var(--accent); color: var(--accent-ink); border-color: var(--line); box-shadow: none; }
+.skin-mecha .books button.bk-chip[aria-pressed='true'] em { color: var(--accent-ink); }
+.skin-mecha .books .bk-check input[type='checkbox'] { accent-color: var(--accent); }
+.skin-mecha .books .bk-ibtn, .skin-mecha .books .bk-handle { border-radius: 0; }
+@media (max-width: 859px) { .skin-mecha .nav:last-child { grid-column: 1 / -1; } }

@@ -382,3 +382,32 @@
   .skin-storm *, .skin-storm *::before, .skin-storm *::after { animation: none !important; transition: none !important; }
   .skin-storm .scene .bolt { opacity: .3; }
 }
+
+/* ---- books (shared Books component, themed through --books-*) ---- */
+.skin-storm {
+  --books-ink: var(--text); --books-muted: var(--text-2); --books-surface: var(--panel); --books-line: var(--edge);
+  --books-accent: var(--accent); --books-accent-ink: var(--on-accent); --books-danger: var(--danger);
+  --books-font: system-ui, -apple-system, 'Segoe UI', sans-serif; --books-radius: 2px; --books-shadow: var(--popover-shadow);
+}
+.skin-storm .books .bk-h1 { font: 900 34px/1.05 system-ui, sans-serif; font-style: italic; text-transform: uppercase; letter-spacing: .06em; text-shadow: 0 0 22px var(--glow); }
+.skin-storm .books .bk-eyebrow { letter-spacing: .24em; font-weight: 400; }
+.skin-storm .books .bk-sub { font-weight: 300; }
+.skin-storm .books .bk-h2 { font-weight: 800; font-style: normal; text-shadow: none; letter-spacing: .14em; }
+.skin-storm .books .bk-h2::after { background: linear-gradient(90deg, var(--edge-hi), transparent); }
+.skin-storm .books .bk-card, .skin-storm .books .bk-row { border-color: var(--edge); border-left: 3px solid var(--edge-hi); }
+.skin-storm .books .bk-row:hover, .skin-storm .books .bk-row:focus-within { background: var(--hov); border-color: var(--accent); }
+.skin-storm .books .bk-row.lifted { background: var(--panel-2); box-shadow: var(--books-shadow), 0 0 18px var(--glow); }
+.skin-storm .books .bk-t { font-weight: 700; letter-spacing: .02em; }
+.skin-storm .books .bk-num { color: var(--accent); font-weight: 900; font-style: italic; }
+.skin-storm .books .bk-btn { border-radius: 2px; text-transform: uppercase; letter-spacing: .08em; font-weight: 800; font-size: 13px; background: transparent; border-color: var(--edge-hi); }
+.skin-storm .books .bk-btn.primary { background: var(--accent); color: var(--on-accent); box-shadow: inset 0 -3px 0 var(--accent-2); border-color: var(--accent); }
+.skin-storm .books .bk-btn.primary:hover:not(:disabled) { background: var(--accent-h); border-color: var(--accent-h); }
+.skin-storm .books .bk-btn.danger { border-color: var(--danger); }
+.skin-storm .books .bk-chip, .skin-storm .books .bk-next { border-radius: 2px; }
+.skin-storm .books .bk-next { background: var(--accent-2); color: #fff; }
+.skin-storm .books .bk-field { display: grid; font-size: inherit; letter-spacing: normal; }
+.skin-storm .books .bk-check input[type='checkbox'] { width: 18px; height: 18px; min-height: 0; padding: 0; margin: 0; border: 0; background: none; }
+.skin-storm .books input.bk-in:hover { border-color: var(--accent); }
+@media (max-width: 859px) { .skin-storm nav .nav:last-child:nth-child(3n + 1) { grid-column: 1 / -1; } }
+@media (max-width: 560px) { .skin-storm .books .bk-h1 { font-size: 26px; } }
+.skin-storm .books .bk-chipbox input.bk-in, .skin-storm .books .bk-chipbox input.bk-in:is(:hover, :focus) { min-height: 28px; padding: 2px 4px; border: 0; background: none; box-shadow: none; }

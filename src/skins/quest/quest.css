@@ -346,7 +346,7 @@
   .skin-quest .hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'sheet' 'stats' 'boss' 'ladder' 'badges' 'next'; }
   .skin-quest .col { display: contents; }
   .skin-quest .top { gap: 12px; }
-  .skin-quest .sign { order: 0; } .skin-quest .lvl-chip { order: 1; margin-left: auto; } .skin-quest .tabs { order: 2; flex: 1 0 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .skin-quest .sign { order: 0; } .skin-quest .lvl-chip { order: 1; margin-left: auto; } .skin-quest .tabs { order: 2; flex: 1 0 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
   .skin-quest .tab { flex-direction: column; justify-content: center; gap: 2px; min-height: 52px; padding: 6px 4px; font-size: 11px; text-align: center; line-height: 1.15; }
   .skin-quest .tab .dot-count { position: absolute; top: -8px; right: -4px; }
   .skin-quest .notes { grid-template-columns: minmax(0, 1fr); padding: 30px 14px 22px; }
@@ -364,3 +364,39 @@
   .skin-quest .add { grid-template-columns: minmax(0, 1fr); }
   .skin-quest .pn-i { padding: 16px 14px 18px; }
 }
+
+/* ---------- books (shared Books component, themed through --books-*) ---------- */
+.skin-quest {
+  --books-ink: var(--text); --books-muted: var(--text-2); --books-surface: var(--panel); --books-line: var(--line);
+  --books-accent: var(--gold); --books-accent-ink: #2b2016; --books-danger: var(--bad);
+  --books-font: var(--disp); --books-display-font: var(--mono); --books-radius: 10px; --books-shadow: var(--popover-shadow);
+}
+.skin-quest .books { --_edge: var(--edge); }
+.skin-quest .books .bk-eyebrow { font: 900 12px/1.2 var(--disp); letter-spacing: .3em; color: var(--text-2); }
+.skin-quest .books .bk-h1 { font: 900 clamp(30px, 4.4vw, 46px)/1.05 var(--disp); letter-spacing: .02em; text-transform: uppercase; text-shadow: 3px 3px 0 var(--shadow); }
+.skin-quest .books .bk-sub { font-size: 15px; }
+.skin-quest .books .bk-h2, .skin-quest .books .bk-fin { font: 900 14px/1.2 var(--disp); letter-spacing: .12em; text-shadow: 1px 1px 0 var(--shadow); color: var(--text); }
+.skin-quest .books .bk-h2::after { height: 0; border-top: 2px dashed var(--stitch); background: none; }
+.skin-quest .books :is(.bk-card, .bk-row, .bk-empty) { border-width: 2.5px; border-color: var(--edge); box-shadow: 0 4px 0 var(--shadow); }
+.skin-quest .books .bk-empty { box-shadow: none; border-style: dashed; }
+.skin-quest .books .bk-row:is(:hover, :focus-within) { background: var(--hover); border-color: var(--edge); }
+.skin-quest .books .bk-row.lifted { background: var(--hover); box-shadow: 0 8px 0 var(--shadow), var(--popover-shadow); border-color: var(--gold-deep); }
+.skin-quest .books .bk-slot { border-width: 3px; }
+.skin-quest .books .bk-num { font: 900 16px/1 var(--mono); color: var(--gold-deep); }
+.skin-quest .books .bk-t { font-weight: 800; }
+.skin-quest .books .bk-next { border: 2px solid var(--edge); line-height: 16px; font-weight: 900; font-family: var(--disp); }
+.skin-quest .books .bk-btn { border: 2.5px solid var(--edge); border-radius: 9px; box-shadow: 0 3px 0 var(--edge); font-weight: 800; letter-spacing: .02em; }
+.skin-quest .books .bk-btn:hover:not(:disabled) { background: var(--hover); border-color: var(--edge); box-shadow: 0 3px 0 var(--edge), inset 0 -3px 0 var(--gold); }
+.skin-quest .books .bk-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--edge); }
+.skin-quest .books .bk-btn.primary { background: linear-gradient(var(--gold), var(--gold-2)); color: #2b2016; }
+.skin-quest .books .bk-btn.primary:hover:not(:disabled) { background: linear-gradient(#ffd266, var(--gold)); border-color: var(--edge); box-shadow: 0 3px 0 var(--edge), inset 0 0 0 2px #fff6; }
+.skin-quest .books .bk-btn.danger { border-color: var(--bad); box-shadow: 0 3px 0 var(--bad); }
+.skin-quest .books :is(.bk-field, .bk-chipbox) :is(input.bk-in, textarea.bk-in), .skin-quest .books .bk-chipbox { border: 2.5px solid var(--edge); border-radius: 8px; background: var(--field); box-shadow: inset 0 2px 0 rgba(0, 0, 0, .09); }
+.skin-quest .books .bk-chipbox input.bk-in, .skin-quest .books .bk-chipbox input.bk-in:is(:hover, :focus) { box-shadow: none; border: 0; background: none; }
+.skin-quest .books .bk-chip { border: 2px solid var(--edge); background: var(--panel2); font-weight: 700; }
+.skin-quest .books .bk-field > span, .skin-quest .books .bk-field > label { font-weight: 900; letter-spacing: .1em; color: var(--text-2); }
+.skin-quest .books .bk-ibtn:hover:not(:disabled), .skin-quest .books .bk-handle:hover, .skin-quest .books .bk-check:hover { background: var(--panel2); }
+.skin-quest .books .bk-ibtn.danger:hover { background: var(--bad); color: #fff; }
+.skin-quest .books .bk-check input[type='checkbox'] { accent-color: var(--gold-deep); }
+@media (prefers-color-scheme: dark) { .skin-quest .books .bk-check input[type='checkbox'] { accent-color: var(--gold); } }
+@media (max-width: 560px) { .skin-quest .tab span { font-size: 10px; letter-spacing: 0; } }

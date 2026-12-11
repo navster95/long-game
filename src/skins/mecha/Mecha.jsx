@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { MISSION, money, pct, date as fmtDate } from '../../mission.js'
 import { today, short } from '../../derive.js'
 import WealthChart from '../../WealthChart.jsx'
+import Books from '../../Books.jsx'
 import { MODULES, SUBSYS, SEG, syncRate, reactor, launchDigits, tMinus, systemState } from './mecha.js'
 import './mecha.css'
 
@@ -15,6 +16,7 @@ const ICONS = {
   cross: <><circle cx="12" cy="12" r="6.500" /><path d="M12 2v6M12 16v6M2 12h6M16 12h6" /></>,
   radar: <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4.500" /><path d="M12 12l6-6" /></>,
   diag: P('M2 12h5l2-6 4 12 2-6h7'),
+  book: P('M5 4h13v16H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h11M9 8h6'),
   fuel: P('M7 3h10v3H7zM6 6h12v15H6zM9 11h6M9 15h6'),
   warn: P('M12 3l10 18H2zM12 10v5M12 18v.5'),
   plus: P('M12 5v14M5 12h14'),
@@ -450,7 +452,8 @@ function Fuel({ m }) {
 }
 
 /* ---------- shell ---------- */
-const NAV = [['hangar', 'Hangar', 'Dashboard', 'hangar'], ['learn', 'Neural Link', 'Learn', 'link'], ['apply', 'Weapons', 'Apply', 'cross'], ['side', 'Recon', 'Side Quests', 'radar'], ['diag', 'Diagnostics', 'Review', 'diag'], ['fuel', 'Fuel Reserves', 'Wealth', 'fuel']]
+const NAV = [['hangar', 'Hangar', 'Dashboard', 'hangar'], ['learn', 'Neural Link', 'Learn', 'link'], ['apply', 'Weapons', 'Apply', 'cross'], ['side', 'Recon', 'Side Quests', 'radar'], ['diag', 'Diagnostics', 'Review', 'diag'], ['fuel', 'Fuel Reserves', 'Wealth', 'fuel'], ['books', 'Manuals', 'Pilot Docs', 'book']]
+const BOOK_LABELS = { eyebrow: 'Pilot training docs', title: 'Manuals', sub: 'The load order for your training docs, and the subsystems each one upgrades.', add: 'Load a manual', queue: 'Load sequence', next: 'Load next', finished: 'Installed manuals', empty: 'The manual bay is empty. Load the first one above.', noneFinished: 'Nothing installed yet.' }
 
 export default function Mecha({ m }) {
   const [view, setView] = useState('hangar')
@@ -512,6 +515,7 @@ export default function Mecha({ m }) {
           {['learn', 'apply', 'side'].includes(view) && <Subsystem key={view} m={m} cat={view} ctx={ctx} />}
           {view === 'diag' && <Diagnostics m={m} ctx={ctx} />}
           {view === 'fuel' && <Fuel m={m} />}
+          {view === 'books' && <Books m={m} labels={BOOK_LABELS} />}
         </main>
       </div>
       {ign && <div className="ignition" aria-hidden="true"><b>IGNITION</b></div>}

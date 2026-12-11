@@ -35,7 +35,7 @@
   }
 }
 
-.skin-voyage { position: relative; min-height: 100%; font: 14px/1.45 var(--font); color: var(--text); letter-spacing: 0.005em; -webkit-font-smoothing: antialiased; }
+.skin-voyage { position: relative; min-height: 100%; background: linear-gradient(180deg, var(--sky-a) 0%, var(--sky-b) 55%, var(--sky-c) 100%); font: 14px/1.45 var(--font); color: var(--text); letter-spacing: 0.005em; -webkit-font-smoothing: antialiased; }
 .skin-voyage * { min-width: 0; }
 .skin-voyage .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 .skin-voyage :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; border-radius: 8px; }
@@ -344,3 +344,20 @@
 @media (prefers-reduced-motion: reduce) {
   .skin-voyage .sky .stars, .skin-voyage .fp-ship .flame, .skin-voyage .fp-ship .pulse { animation: none !important; }
 }
+
+/* ---------- books (shared Books component, themed through --books-*) ---------- */
+.skin-voyage {
+  --books-ink: var(--text); --books-muted: var(--text-2); --books-surface: var(--card); --books-line: var(--line-2);
+  --books-accent: var(--accent); --books-accent-ink: var(--accent-ink); --books-danger: var(--warn);
+  --books-font: var(--font); --books-display-font: var(--font); --books-radius: 16px; --books-shadow: var(--popover-shadow);
+}
+.skin-voyage .books { margin-top: 10px; }
+.skin-voyage .books .bk-h1 { font-size: 40px; font-weight: 300; letter-spacing: -0.02em; line-height: 1.05; }
+.skin-voyage .books .bk-eyebrow { color: var(--text-2); }
+.skin-voyage .books :is(.bk-card, .bk-row) { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.skin-voyage .books .bk-card { border-radius: 20px; box-shadow: var(--shadow); }
+.skin-voyage .books .bk-row { box-shadow: var(--shadow); }
+.skin-voyage .books .bk-row:hover { background: var(--card-solid); }
+.skin-voyage .books .bk-row.lifted { background: var(--card-solid); }
+.skin-voyage .books .bk-btn.primary { border-radius: 999px; }
+@media (max-width: 520px) { .skin-voyage .books .bk-h1 { font-size: 30px; } }

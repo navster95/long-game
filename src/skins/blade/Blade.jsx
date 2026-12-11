@@ -3,6 +3,7 @@ import { MISSION, money, pct } from '../../mission.js'
 import { today, short, daysSince, STALE_DAYS } from '../../derive.js'
 import { popX } from '../../popover.js'
 import WealthChart from '../../WealthChart.jsx'
+import Books from '../../Books.jsx'
 import { RANKS, DISCIPLINES, SPIRIT, VW, VH, WAYPOINTS, climb, rankIndex, rankName, pointAt, samplePath, daysLate, fmtDate, isOverdue } from './blade.js'
 import './blade.css'
 
@@ -34,6 +35,7 @@ const ICONS = {
   near: 'M3 17l6-6 4 4 8-8M15 7h6v6',
   mastered: 'M5 5h14v14H5zM9 9h6M9 12h6M9 15h4',
   coin: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9 12h6M12 8v8',
+  scroll: 'M8 4h10v12M8 4a2 2 0 0 0-2 2v10h12M6 16a2 2 0 0 0 2 4h8a2 2 0 0 0 2-4M10 8h5M10 11h5',
 }
 const Ic = ({ n, size = 18, className }) => (
   <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={ICONS[n]} /></svg>
@@ -560,7 +562,8 @@ function Forge({ m }) {
 }
 
 /* ---------- shell ---------- */
-const NAV = [['dash', 'Dojo', 'Mission', 'dojo'], ['learn', 'Study', 'Learn', 'learn'], ['apply', 'Practice', 'Apply', 'apply'], ['side', 'Wandering', 'Side Quests', 'side'], ['review', 'Reflection', 'Review', 'reflect'], ['wealth', 'The Forge', 'Wealth', 'forge']]
+const NAV = [['dash', 'Dojo', 'Mission', 'dojo'], ['learn', 'Study', 'Learn', 'learn'], ['apply', 'Practice', 'Apply', 'apply'], ['side', 'Wandering', 'Side Quests', 'side'], ['review', 'Reflection', 'Review', 'reflect'], ['wealth', 'The Forge', 'Wealth', 'forge'], ['books', 'Texts', 'Books', 'scroll']]
+const BOOK_LABELS = { eyebrow: 'The unread shelf', title: 'Texts to Study', sub: 'Order the scrolls by when brush meets page, and mark the discipline each one sharpens.', add: 'Add a text', queue: 'Order of study', next: 'Study next', finished: 'Mastered', empty: 'The shelf is bare. Add the first text above.', noneFinished: 'No text mastered yet.' }
 
 export default function Blade({ m }) {
   const [view, setView] = useState('dash')
@@ -601,6 +604,7 @@ export default function Blade({ m }) {
         {(view === 'learn' || view === 'apply' || view === 'side') && <Discipline key={view} cat={view} m={m} openId={openId} setOpenId={setOpenId} onMove={setView} master={master} maskId={maskId} reduce={reduce} />}
         {view === 'review' && <Reflection m={m} go={go} master={master} />}
         {view === 'wealth' && <Forge m={m} />}
+        {view === 'books' && <Books m={m} labels={BOOK_LABELS} />}
       </main>
       <div className="sr" role="status">{say}</div>
     </div>

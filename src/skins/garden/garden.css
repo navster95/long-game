@@ -329,3 +329,19 @@
 }
 .skin-garden .grd-dot { display: none; }
 .skin-garden input[type='range']:hover { accent-color: var(--acc-hover); }
+
+/* ---- books (shared Books component, themed through --books-*) ---- */
+.skin-garden {
+  --books-ink: var(--ink); --books-muted: var(--ink-2); --books-surface: var(--card); --books-line: var(--line-strong);
+  --books-accent: var(--acc); --books-accent-ink: var(--on-acc); --books-danger: var(--blush-deep);
+  --books-font: var(--sans); --books-display-font: var(--serif); --books-radius: 4px; --books-shadow: var(--shadow);
+}
+.skin-garden .books .bk-h1 { font: 400 40px/1.05 var(--serif); letter-spacing: -0.01em; }
+.skin-garden .books .bk-eyebrow { font: 600 10.5px/1.2 var(--sans); letter-spacing: 0.22em; color: var(--ink-3); }
+.skin-garden .books .bk-sub { font: italic 16px/1.5 var(--serif); }
+.skin-garden .books .bk-h2 b { font: 400 24px/1.1 var(--serif); letter-spacing: -0.01em; text-transform: none; color: var(--ink); }
+.skin-garden .books .bk-h2 { border-bottom: 0; }
+.skin-garden .books .bk-t { font: 400 18px/1.25 var(--serif); }
+.skin-garden .books .bk-chip { background: var(--paper); }
+.skin-garden .books .bk-num { font-style: italic; font-weight: 400; font-size: 20px; color: var(--ink-3); }
+@media (max-width: 480px) { .skin-garden .books .bk-h1 { font-size: 30px; } }

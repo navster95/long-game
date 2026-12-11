@@ -3,6 +3,7 @@ import { MISSION, requiredGrowth, money, pct, date as fmtDate } from '../../miss
 import { today, short, STALE_DAYS, MILESTONE_AMOUNTS } from '../../derive.js'
 import { popXY } from '../../popover.js'
 import WealthChart from '../../WealthChart.jsx'
+import Books from '../../Books.jsx'
 import './voyage.css'
 
 // Decks: the plain name always stays visible next to the ship-board name.
@@ -15,7 +16,9 @@ const VIEWS = {
   dashboard: { label: 'Mission', sub: 'Flight deck', icon: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8z' },
   review: { label: 'Review', sub: 'Systems check', icon: 'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11' },
   wealth: { label: 'Wealth', sub: 'Ship’s log', icon: 'M3 17l6-6 4 4 8-8M15 7h6v6' },
+  books: { label: 'Books', sub: 'Ship’s library', icon: 'M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 1 2-2h13v3H6a2 2 0 0 1-2-1z' },
 }
+const BOOK_LABELS = { eyebrow: 'Ship’s library', title: 'Books', sub: 'The order to read them in, and what each one is for', queue: 'Reading order', next: 'Up next', finished: 'Read' }
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 
@@ -84,6 +87,7 @@ export default function Voyage({ m }) {
               : view === 'dashboard' ? <Dashboard m={m} go={setView} {...rowProps} />
               : view === 'review' ? <Review m={m} {...rowProps} />
               : view === 'wealth' ? <Wealth snaps={snaps} snap={snap} />
+              : view === 'books' ? <Books m={m} labels={BOOK_LABELS} />
               : <GoalList key={view} cat={view} m={m} goals={goals.filter((g) => g.category === view)} {...rowProps} />}
           </main>
           {selected && <Inspector g={selected} goal={goal} onClose={() => setSel(null)} />}

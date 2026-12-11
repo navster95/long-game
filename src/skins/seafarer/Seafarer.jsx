@@ -4,6 +4,7 @@ import { today, short, STALE_DAYS } from '../../derive.js'
 import { popXY } from '../../popover.js'
 import WealthChart from '../../WealthChart.jsx'
 import { ISLANDS, CHART, LEGS, legPath, shipPos, winds, ring, scatter } from './seafarer.js'
+import Books from '../../Books.jsx'
 import './seafarer.css'
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -43,7 +44,8 @@ const ROLES = {
   apply: { plain: 'Apply', role: 'Shipwright', icon: 'hammer', blurb: 'Builds the ship that does the sailing.' },
   side: { plain: 'Side Quests', role: 'Adventurer', icon: 'palm', blurb: 'Explores every island worth a detour.' },
 }
-const VIEWS = [['chart', 'The Chart', 'map'], ['logs', 'Voyage Logs', 'book'], ['captain', "Captain's Log", 'scope'], ['chest', 'Treasure Chest', 'chest']]
+const VIEWS = [['chart', 'The Chart', 'map'], ['logs', 'Voyage Logs', 'book'], ['captain', "Captain's Log", 'scope'], ['chest', 'Treasure Chest', 'chest'], ['books', 'Sea Charts', 'anchor']]
+const BOOK_LABELS = { eyebrow: 'Captain’s books · sea charts', title: 'Sea Charts', sub: 'The books to read before the next horizon, in sailing order, each marked for the waters it covers.', add: 'Stow a book', queue: 'Sailing order', next: 'Next port', finished: 'Charted', empty: 'The shelf is bare. Stow the first book above.', emptyFilter: 'No books for these waters.', noneFinished: 'Nothing charted yet.' }
 
 const RoleChip = ({ cat }) => <span className={`chip c-${cat}`}><Ic n={ROLES[cat].icon} size={14} />{ROLES[cat].role}<small>{ROLES[cat].plain}</small></span>
 const Storm = ({ g }) => <span className="stamp storm"><Ic n="storm" size={14} />STORM-TOSSED<small>{daysLate(g)}d late</small></span>
@@ -572,6 +574,7 @@ export default function Seafarer({ m }) {
         {view === 'logs' && <LogsView {...common} cat={cat} setCat={setCat} />}
         {view === 'captain' && <Captain {...common} />}
         {view === 'chest' && <Chest m={m} snap={snap} />}
+        {view === 'books' && <Books m={m} labels={BOOK_LABELS} />}
       </main>
 
       {open && <Editor g={open} patch={patch} goal={goal} onClose={closeGoal} />}

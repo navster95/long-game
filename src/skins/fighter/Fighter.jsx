@@ -4,6 +4,7 @@ import { today, short, STALE_DAYS, FLOOR } from '../../derive.js'
 import WealthChart from '../../WealthChart.jsx'
 import { HERO, BOSS, STAGE_ICONS } from './sprites.js'
 import { youPower, bossHp, superMeter, stageList, hits, finishCall, comboRank, scoreDate, rankLabel, scoreDigits, board, codeStep, SECRET } from './fighter.js'
+import Books from '../../Books.jsx'
 import './fighter.css'
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -13,6 +14,7 @@ const daysLate = (g) => Math.max(1, Math.round((new Date(`${today()}T00:00`) - n
 const P = (d) => <path d={d} />
 const ICONS = {
   plus: P('M12 5v14M5 12h14'),
+  book: P('M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6'),
   trash: P('M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13M10.500 11v5M13.500 11v5'),
   pencil: P('M4 20l1-4L16 5l3 3L8 19zM14 7l3 3'),
   close: P('M6 6l12 12M18 6L6 18'),
@@ -53,7 +55,8 @@ const MOVES = {
   apply: { plain: 'Apply', move: 'Power', icon: 'fist', no: '2', blurb: 'Land the heavy hits that actually move the needle.' },
   side: { plain: 'Side Quests', move: 'Special', icon: 'star', no: '3', blurb: 'Fancy inputs, wild detours. Big style points.' },
 }
-const VIEWS = [['fight', 'FIGHT', 'vs'], ['moves', 'MOVES', 'fist'], ['continue', 'CONTINUE?', 'hourglass'], ['scores', 'HIGH SCORES', 'trophy']]
+const VIEWS = [['fight', 'FIGHT', 'vs'], ['moves', 'MOVES', 'fist'], ['continue', 'CONTINUE?', 'hourglass'], ['scores', 'HIGH SCORES', 'trophy'], ['books', 'MANUALS', 'book']]
+const BOOK_LABELS = { eyebrow: '★ TRAINING MANUALS ★', title: 'Move List', sub: 'Read in this order to learn the next big move. Each manual feeds the skill it is tagged with.', add: 'Add a manual', queue: 'Study order', next: 'Study next', finished: 'Mastered', empty: 'The shelf is empty. Add your first manual above.', emptyFilter: 'No manuals for this skill.', noneFinished: 'No manuals mastered yet. Round one!' }
 
 const CatChip = ({ cat }) => <span className={`chip c-${cat}`}><Ic n={MOVES[cat].icon} size={14} />{MOVES[cat].move}<small>{MOVES[cat].plain}</small></span>
 const TimeOver = ({ g }) => <span className="stamp over"><Ic n="hourglass" size={14} />TIME OVER<small>{daysLate(g)}d late</small></span>
@@ -550,6 +553,7 @@ export default function Fighter({ m }) {
           {view === 'moves' && <MovesView {...common} cat={cat} setCat={setCat} />}
           {view === 'continue' && <Continue {...common} />}
           {view === 'scores' && <Scores m={m} snap={snap} />}
+          {view === 'books' && <Books m={m} labels={BOOK_LABELS} />}
         </main>
       </div>
 

@@ -7,19 +7,21 @@ async function api(path, { body, ...opts } = {}) {
   return r.status === 204 ? null : r.json()
 }
 
+const byQueue = (a, b) => a.done - b.done || a.position - b.position || a.id - b.id
 const bySnapshot = (a, b) => a.date.localeCompare(b.date) || a.id - b.id
 
 // The single data source for every skin. See deriveMission() in derive.js for the derived fields.
 export function useMission() {
   const [goals, setGoals] = useState([])
   const [snaps, setSnaps] = useState([])
+  const [books, setBooks] = useState([])
   const [loaded, setLoaded] = useState(false)
   const [error, setError] = useState('')
 
   // Every mutation resolves to the saved row (null for deletes), or undefined if it failed (and sets `error`).
   const run = useCallback((p) => p.catch((e) => { setError(e.message) }), [])
   useEffect(() => {
-    run(Promise.all([api('/goals'), api('/snapshots')]).then(([g, s]) => { setGoals(g); setSnaps(s); setLoaded(true) }))
+    run(Promise.all([api('/goals'), api('/snapshots'), api('/books')]).then(([g, s, b]) => { setGoals(g); setSnaps(s); setBooks(b); setLoaded(true) }))
   }, [run])
 
   const goal = useMemo(() => {
@@ -37,6 +39,24 @@ export function useMission() {
     remove: (id) => run(api(`/snapshots/${id}`, { method: 'DELETE' }).then(() => { setSnaps((ss) => ss.filter((x) => x.id !== id)); return null })),
   }), [run])
 
+  // books: reading queue (unfinished by position, then finished). `book.reorder(ids)` takes the full new order of unfinished books.
+  const book = useMemo(() => {
+    const put = (r) => setBooks((bs) => [...bs.filter((x) => x.id !== r.id), r].sort(byQueue))
+    const patch = (id, body) => run(api(`/books/${id}`, { method: 'PATCH', body }).then((r) => { put(r); return r }))
+    return {
+      add: (b) => run(api('/books', { method: 'POST', body: b }).then((r) => { put(r); return r })),
+      update: patch,
+      toggle: (b) => patch(b.id, { done: !b.done }), // un-finishing sends the book to the end of the queue
+      remove: (id) => run(api(`/books/${id}`, { method: 'DELETE' }).then(() => { setBooks((bs) => bs.filter((x) => x.id !== id)); return null })),
+      // Optimistic: shows the new order at once, restores the old one and sets `error` if the save fails.
+      reorder: (ids) => {
+        let before
+        setBooks((bs) => { before = bs; return bs.map((x) => (x.done ? x : { ...x, position: ids.indexOf(x.id) + 1 })).sort(byQueue) })
+        return run(api('/books/order', { method: 'PUT', body: { ids } }).then(setBooks, (e) => { setBooks(before); throw e }))
+      },
+    }
+  }, [run])
+
   const derived = useMemo(() => deriveMission(goals, snaps), [goals, snaps])
-  return { loaded, error, clearError: () => setError(''), goals, snaps, goal, snap, ...derived }
+  return { loaded, error, clearError: () => setError(''), goals, snaps, books, goal, snap, book, ...derived }
 }

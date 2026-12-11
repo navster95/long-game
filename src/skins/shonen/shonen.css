@@ -27,7 +27,7 @@
 .skin-shonen .logo .vol { display: inline-block; background: var(--ink); color: var(--paper); font: 800 11px var(--body); letter-spacing: 0.18em; text-transform: uppercase; padding: 4px 10px; transform: skewX(-10deg); }
 .skin-shonen h1 { font: 900 clamp(38px, 5vw, 58px)/0.9 var(--display); font-style: italic; letter-spacing: 0.01em; text-transform: uppercase; margin-top: 6px; -webkit-text-stroke: 0; text-shadow: 4px 4px 0 var(--spot); }
 .skin-shonen h1 b { font-weight: 900; color: var(--paper); -webkit-text-stroke: 2.5px var(--ink); text-shadow: 4px 4px 0 var(--spot); }
-.skin-shonen nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) repeat(2, minmax(0, 1.35fr)); gap: 8px; }
+.skin-shonen nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) repeat(3, minmax(0, 1.2fr)); gap: 8px; }
 .skin-shonen .navb {
   position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-height: 58px; padding: 7px 10px 8px; text-align: left; cursor: pointer; color: var(--ink); font-family: var(--body);
   background: var(--paper); border: 3px solid var(--ink); border-radius: 0; clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 0 100%); padding-right: 16px; transition: transform 0.1s, background-color 0.1s;
@@ -255,3 +255,41 @@
 @media (max-width: 560px) { .skin-shonen .rungs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .skin-shonen nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .skin-shonen *, .skin-shonen *::before, .skin-shonen *::after { animation: none !important; transition: none !important; } }
 @media (max-width: 859px) { .skin-shonen .tourney .sfx { display: none; } }
+
+/* ---------- books (shared Books component, themed through --books-*) ---------- */
+.skin-shonen {
+  --books-ink: var(--ink); --books-muted: var(--ink2); --books-surface: var(--paper); --books-line: var(--ink);
+  --books-accent: var(--spot); --books-accent-ink: var(--on-spot); --books-danger: var(--apply);
+  --books-font: var(--body); --books-display-font: var(--display); --books-radius: 0px; --books-shadow: 7px 7px 0 var(--ink);
+}
+@media (prefers-color-scheme: dark) { .skin-shonen { --books-danger: #ff8a6b; } }
+@media (max-width: 1100px) { .skin-shonen nav .navb:last-child { grid-column: 1 / -1; } }
+.skin-shonen .books .bk-eyebrow { display: inline-block; background: var(--ink); color: var(--paper); padding: 4px 10px; font: 800 11px var(--body); letter-spacing: .18em; transform: skewX(-10deg); }
+.skin-shonen .books .bk-h1 { margin-top: 10px; font: 900 clamp(34px, 5vw, 54px)/.95 var(--display); font-style: italic; letter-spacing: .01em; text-transform: uppercase; text-shadow: 4px 4px 0 var(--spot); }
+.skin-shonen .books .bk-sub { font-weight: 600; margin-top: 10px; }
+.skin-shonen .books .bk-h2, .skin-shonen .books .bk-fin { font: 900 18px/1.1 var(--display); font-style: italic; letter-spacing: .06em; color: var(--ink); }
+.skin-shonen .books .bk-h2::after { height: 4px; background: repeating-linear-gradient(90deg, var(--ink) 0 8px, transparent 8px 12px); }
+.skin-shonen .books :is(.bk-card, .bk-row, .bk-empty) { border: 3px solid var(--ink); border-radius: 0; box-shadow: 4px 4px 0 var(--ink); }
+.skin-shonen .books .bk-empty { border-style: dashed; box-shadow: none; }
+.skin-shonen .books .bk-row:is(:hover, :focus-within) { background: var(--paper2); border-color: var(--ink); box-shadow: 4px 4px 0 var(--spot), 4px 4px 0 3px var(--ink); }
+.skin-shonen .books .bk-row.lifted { background: var(--paper2); border-color: var(--ink); box-shadow: var(--books-shadow); }
+.skin-shonen .books .bk-slot { border: 3px dashed var(--ink); background: color-mix(in srgb, var(--spot) 35%, transparent); border-radius: 0; }
+.skin-shonen .books .bk-num { font: 900 24px/1 var(--display); font-style: italic; color: var(--ink); -webkit-text-stroke: 0; text-shadow: 2px 2px 0 var(--spot); }
+.skin-shonen .books .bk-t { font-weight: 800; font-size: 16px; }
+.skin-shonen .books .bk-next { background: var(--spot); color: var(--on-spot); border: 2px solid var(--ink); border-radius: 0; font: 900 11px/16px var(--display); font-style: italic; letter-spacing: .1em; transform: skewX(-10deg); }
+.skin-shonen .books .bk-btn { min-height: 38px; border: 3px solid var(--ink); border-radius: 0; box-shadow: 3px 3px 0 var(--ink); font: 900 13px var(--body); letter-spacing: .06em; text-transform: uppercase; background: var(--paper); clip-path: none; }
+.skin-shonen .books .bk-btn:hover:not(:disabled) { background: var(--spot); color: var(--on-spot); border-color: var(--ink); }
+.skin-shonen .books .bk-btn:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.skin-shonen .books .bk-btn.primary { background: var(--spot); color: var(--on-spot); }
+.skin-shonen .books .bk-btn.primary:hover:not(:disabled) { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.skin-shonen .books .bk-btn.danger { color: var(--ink); background: var(--paper); }
+.skin-shonen .books .bk-btn.danger:hover:not(:disabled) { background: var(--books-danger); color: var(--paper); }
+.skin-shonen .books :is(.bk-field, .bk-chipbox) :is(input.bk-in, textarea.bk-in), .skin-shonen .books .bk-chipbox { border: 3px solid var(--ink); border-radius: 0; background: var(--paper); min-height: 40px; }
+.skin-shonen .books .bk-chipbox input.bk-in, .skin-shonen .books .bk-chipbox input.bk-in:is(:hover, :focus) { border: 0; background: none; }
+.skin-shonen .books :is(.bk-field, .bk-chipbox) :is(input.bk-in, textarea.bk-in):hover, .skin-shonen .books .bk-chipbox:hover { background: var(--paper2); border-color: var(--ink); }
+.skin-shonen .books .bk-chip { border: 2px solid var(--ink); border-radius: 0; background: var(--paper2); font-weight: 700; }
+.skin-shonen .books button.bk-chip[aria-pressed='true'] { background: var(--ink); color: var(--paper); box-shadow: inset 0 -3px 0 var(--spot); }
+.skin-shonen .books button.bk-chip[aria-pressed='true'] em { color: var(--paper); }
+.skin-shonen .books .bk-field > span, .skin-shonen .books .bk-field > label { font-weight: 900; color: var(--ink); }
+.skin-shonen .books .bk-check input[type='checkbox'] { accent-color: var(--ink); }
+@media (max-width: 560px) { .skin-shonen .books .bk-num { display: none; } }

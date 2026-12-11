@@ -4,6 +4,7 @@ import { today, short, daysSince, STALE_DAYS } from '../../derive.js'
 import { popX } from '../../popover.js'
 import WealthChart from '../../WealthChart.jsx'
 import { REALMS, TRUNK_Y, markerY, realmIndex, ravens, threadLeft, runesFor, daysLate, fmtDate, PATHS } from './norse.js'
+import Books from '../../Books.jsx'
 import './norse.css'
 
 const useReduced = () => {
@@ -661,7 +662,8 @@ function Hoard({ m }) {
 }
 
 /* ---------- App shell ---------- */
-const NAV = [['tree', 'The Tree', 'Mission', 'tree'], ['learn', 'Wisdom', 'Learn', 'learn'], ['apply', 'Battle', 'Apply', 'apply'], ['side', 'Voyage', 'Side Quests', 'side'], ['thing', 'The Thing', 'Review', 'thing'], ['hoard', 'The Hoard', 'Wealth', 'hoard']]
+const NAV = [['tree', 'The Tree', 'Mission', 'tree'], ['learn', 'Wisdom', 'Learn', 'learn'], ['apply', 'Battle', 'Apply', 'apply'], ['side', 'Voyage', 'Side Quests', 'side'], ['thing', 'The Thing', 'Review', 'thing'], ['hoard', 'The Hoard', 'Wealth', 'hoard'], ['books', 'Sagas', 'Books', 'told']]
+const BOOK_LABELS = { eyebrow: 'Runestones · sagas to read', title: 'The Runestones', sub: 'Sagas to read, in the order the Norns have laid them, and the path each one will strengthen.', add: 'Carve a saga', queue: 'Saga order', next: 'Read next', finished: 'Sagas told', empty: 'No stones are carved yet. Carve the first saga above.', emptyFilter: 'No sagas on this path.', noneFinished: 'No sagas told yet.' }
 
 export default function Norse({ m }) {
   const [view, setView] = useState('tree')
@@ -702,6 +704,7 @@ export default function Norse({ m }) {
         {(view === 'learn' || view === 'apply' || view === 'side') && <Paths key={view} cat={view} m={m} openId={openId} setOpenId={setOpenId} onMove={setView} sing={sing} sungId={sungId} reduce={reduce} />}
         {view === 'thing' && <Thing m={m} go={go} sing={sing} />}
         {view === 'hoard' && <Hoard m={m} />}
+        {view === 'books' && <Books m={m} labels={BOOK_LABELS} />}
       </main>
       <div className="sr" role="status">{say}</div>
     </div>

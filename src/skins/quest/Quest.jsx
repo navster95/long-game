@@ -3,6 +3,7 @@ import { MISSION, money, pct, date as fmtDate } from '../../mission.js'
 import { today, short, STALE_DAYS } from '../../derive.js'
 import { popXY } from '../../popover.js'
 import WealthChart from '../../WealthChart.jsx'
+import Books from '../../Books.jsx'
 import { TIERS, levelInfo, goalXp, totalXp, statsOf, streakOf, badgesOf } from './xp.js'
 import './quest.css'
 
@@ -49,7 +50,8 @@ const CATS = {
   side: { label: 'Side Quests', stat: 'LCK', trait: 'Spirit', icon: 'die', line: 'Side quest' },
 }
 const BADGE_ICON = { first: 'sword', five: 'star', roll: 'flame', spectrum: 'prism', ontime: 'hourglass', wind: 'wind', clear: 'sun', scribe: 'quill', k10: 'coin', k100: 'bag', m1: 'crown', ahead: 'chart' }
-const VIEWS = [['hero', 'Hero', 'shield'], ['quests', 'Quest Log', 'scroll'], ['bounty', 'Bounty Board', 'board'], ['treasury', 'Treasury', 'chest']]
+const VIEWS = [['hero', 'Hero', 'shield'], ['quests', 'Quest Log', 'scroll'], ['bounty', 'Bounty Board', 'board'], ['treasury', 'Treasury', 'chest'], ['books', 'Tomes', 'book']]
+const BOOK_LABELS = { eyebrow: 'Spellbook queue', title: 'Tome Library', sub: 'Choose the order to study your tomes in, and which skills each one will sharpen.', add: 'Shelve a tome', queue: 'Study order', next: 'Cast next', finished: 'Mastered tomes', empty: 'The shelves are bare. Shelve your first tome above.', noneFinished: 'No tome mastered yet.' }
 
 // 12x14 pixel adventurer. o outline, h hood, s skin, e eye, t tunic, c cape, g gold, w steel, b boots.
 const SPRITE = [
@@ -174,6 +176,7 @@ export default function Quest({ m }) {
         {view === 'quests' && <QuestLog {...common} cat={cat} setCat={setCat} open={open} setOpen={setOpen} />}
         {view === 'bounty' && <Bounty {...common} />}
         {view === 'treasury' && <Treasury m={m} snap={snap} />}
+        {view === 'books' && <Books m={m} labels={BOOK_LABELS} />}
       </main>
 
       {tip && (

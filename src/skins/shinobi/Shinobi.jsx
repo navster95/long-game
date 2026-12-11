@@ -4,6 +4,7 @@ import { today, daysSince, short, CATEGORIES } from '../../derive.js'
 import { popXY } from '../../popover.js'
 import WealthChart from '../../WealthChart.jsx'
 import { RANKS, roofX, roofY, heroPos, rankNow, resolve, grade, daysLate, fmtDate, ZONES } from './shinobi.js'
+import Books from '../../Books.jsx'
 import './shinobi.css'
 
 const useReduced = () => {
@@ -25,6 +26,7 @@ const ICONS = {
   apply: 'M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6zM9 12l2 2 4-4',
   side: 'M12 3v3M9 6h6l2 3v6l-2 3H9l-2-3V9zM10 21h4M12 9v6',
   board: 'M4 5h16v11H4zM8 20l1-4M16 20l-1-4M8 9h8M8 12h5',
+  scroll: 'M8 4h10v12M8 4a2 2 0 0 0-2 2v10h12M6 16a2 2 0 0 0 2 4h8a2 2 0 0 0 2-4M10 8h5M10 11h5',
   coin: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM9.500 9.500c.6-1.400 4.200-1.400 4.800.3s-4.800 1.600-4.800 3.600 4 2 4.900.6M12 6.500v1.400M12 16.100v1.400',
   check: 'M5 12.500l4.500 4.500L19 7',
   plus: 'M12 5v14M5 12h14',
@@ -481,7 +483,9 @@ const NAV = [
   ['side', 'Missions', 'Side Quests', 'side'],
   ['board', 'Mission Board', 'Review', 'board'],
   ['wealth', 'Village Treasury', 'Wealth', 'coin'],
+  ['books', 'Scroll Archive', 'Books', 'scroll'],
 ]
+const BOOK_LABELS = { eyebrow: 'Forbidden reading list', title: 'Scroll Archive', sub: 'Which scroll to unseal next, and which skill each one trains.', add: 'File a scroll', queue: 'Unsealing order', next: 'Unseal next', finished: 'Fully studied', empty: 'The archive is empty. File the first scroll above.', noneFinished: 'No scroll fully studied yet.' }
 
 export default function Shinobi({ m }) {
   const reduced = useReduced()
@@ -557,6 +561,7 @@ export default function Shinobi({ m }) {
           {['learn', 'apply', 'side'].includes(view) && <Ground cat={view} {...groundProps} />}
           {view === 'board' && <Board m={m} open={open} />}
           {view === 'wealth' && <Treasury m={m} />}
+          {view === 'books' && <Books m={m} labels={BOOK_LABELS} />}
         </main>
       </div>
       <div className="sr" role="status">{say}</div>

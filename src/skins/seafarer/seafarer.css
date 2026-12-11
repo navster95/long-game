@@ -305,3 +305,24 @@
 @media (prefers-reduced-motion: reduce) {
   .skin-seafarer *, .skin-seafarer *::before, .skin-seafarer *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---- books (shared Books component, themed through --books-*) ---- */
+.skin-seafarer {
+  --books-ink: var(--ink); --books-muted: var(--ink-2); --books-surface: var(--card); --books-line: var(--rope);
+  --books-accent: var(--btn-bg); --books-accent-ink: var(--btn-fg); --books-danger: var(--danger);
+  --books-font: ui-rounded, "SF Pro Rounded", "Trebuchet MS", system-ui, -apple-system, "Segoe UI", sans-serif; --books-display-font: var(--books-font);
+  --books-radius: 12px; --books-shadow: var(--shadow);
+}
+.skin-seafarer .books .bk-h1 { font: 900 italic 36px/1.05 ui-rounded, "SF Pro Rounded", "Trebuchet MS", system-ui, sans-serif; transform: rotate(-1.2deg); transform-origin: left; text-shadow: 2px 2px 0 var(--hand-s); color: var(--on-sky); }
+.skin-seafarer .books .bk-eyebrow { font-weight: 900; letter-spacing: .14em; color: var(--on-sky); }
+.skin-seafarer .books .bk-sub { color: var(--on-sky); font-weight: 600; }
+.skin-seafarer .books .bk-h2 { color: var(--on-sky); }
+.skin-seafarer .books .bk-h2 b { font-weight: 900; color: var(--on-sky); text-shadow: 1px 1px 0 var(--hand-s); }
+.skin-seafarer .books .bk-row, .skin-seafarer .books .bk-card { border-width: 2px; box-shadow: var(--shadow); }
+.skin-seafarer .books .bk-row:hover, .skin-seafarer .books .bk-row:focus-within { background: var(--hover); }
+.skin-seafarer .books .bk-row.lifted { box-shadow: var(--books-shadow), 0 14px 30px rgba(0, 0, 0, .3); }
+.skin-seafarer .books .bk-t { font-weight: 800; }
+@media (max-width: 860px) { .skin-seafarer .tab:last-child:nth-child(odd) { grid-column: 1 / -1; } .skin-seafarer .books .bk-h1 { font-size: 28px; } }
+.skin-seafarer .books .bk-check input[type='checkbox'] { appearance: none; -webkit-appearance: none; display: grid; place-items: center; width: 20px; height: 20px; min-height: 0; padding: 0; border: 2px solid var(--books-muted); border-radius: 5px; background: var(--books-surface); }
+.skin-seafarer .books .bk-check input[type='checkbox']:checked { background: var(--books-accent); border-color: var(--books-accent); }
+.skin-seafarer .books .bk-check input[type='checkbox']:checked::after { content: ''; width: 5px; height: 10px; margin-top: -2px; border: solid var(--books-accent-ink); border-width: 0 2px 2px 0; transform: rotate(45deg); }

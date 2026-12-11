@@ -3,6 +3,7 @@ import { MISSION, money, pct, date as fmtDate } from '../../mission.js'
 import { today, short, STALE_DAYS } from '../../derive.js'
 import { popXY } from '../../popover.js'
 import WealthChart from '../../WealthChart.jsx'
+import Books from '../../Books.jsx'
 import { STAGES, DISCIPLINES, stageOf, stageName, momentum, charge, dueInfo, spikes } from './shonen.js'
 import './shonen.css'
 
@@ -415,8 +416,9 @@ const Impact = ({ fx, onEnd }) => (
 )
 
 const NAV = [
-  ['chapter', 'The Hero', 'Dashboard'], ['learn', 'Mind', 'Learn'], ['apply', 'Body', 'Apply'], ['side', 'Spirit', 'Side Quests'], ['recap', 'Previously on…', 'Review'], ['readings', 'Power Readings', 'Wealth'],
+  ['chapter', 'The Hero', 'Dashboard'], ['learn', 'Mind', 'Learn'], ['apply', 'Body', 'Apply'], ['side', 'Spirit', 'Side Quests'], ['recap', 'Previously on…', 'Review'], ['readings', 'Power Readings', 'Wealth'], ['books', 'Training Scrolls', 'Reading'],
 ]
+const BOOK_LABELS = { eyebrow: 'Required reading', title: 'Training Scrolls', sub: 'Study them in this order. Each scroll sharpens a different part of your training.', add: 'Add a scroll', queue: 'Study order', next: 'Study next', finished: 'Mastered scrolls', empty: 'No scrolls yet. Add the first one above.', noneFinished: 'No scroll mastered yet.' }
 
 export default function Shonen({ m }) {
   const [view, setView] = useState('chapter')
@@ -459,6 +461,7 @@ export default function Shonen({ m }) {
         {KEYS.includes(view) && <Dojo key={view} k={view} m={m} onWin={win} />}
         {view === 'recap' && <Recap m={m} onWin={win} />}
         {view === 'readings' && <Readings m={m} />}
+        {view === 'books' && <Books m={m} labels={BOOK_LABELS} />}
       </main>
       {fx && <Impact key={fx.n} fx={fx} onEnd={() => setFx(null)} />}
     </div>

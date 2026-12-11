@@ -4,6 +4,7 @@ import { today, short, daysSince, STALE_DAYS } from '../../derive.js'
 import { popXY } from '../../popover.js'
 import WealthChart from '../../WealthChart.jsx'
 import { W, H, TRAIL, trailPath, pointAt, climbFrac, SHRINES, oracle, threadFrac, threadMeters, LABORS, fillPct } from './olympus.js'
+import Books from '../../Books.jsx'
 import './olympus.css'
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -38,7 +39,8 @@ const Ic = ({ n, size = 18, className }) => (
   <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.900" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICONS[n]}</svg>
 )
 
-const VIEWS = [['summit', 'The Summit', 'peak'], ['labors', 'Labors', 'column'], ['oracle', 'The Oracle', 'eye'], ['treasury', 'Treasury', 'coin']]
+const VIEWS = [['summit', 'The Summit', 'peak'], ['labors', 'Labors', 'column'], ['oracle', 'The Oracle', 'eye'], ['treasury', 'Treasury', 'coin'], ['library', 'Library', 'scroll']]
+const BOOK_LABELS = { eyebrow: 'The Library · scrolls to read', title: 'The Library', sub: 'Scrolls in the order of study, each marked for the labor it will serve.', add: 'Shelve a scroll', queue: 'Order of study', next: 'Unroll next', finished: 'Scrolls read', empty: 'The shelves are bare. Shelve the first scroll above.', emptyFilter: 'No scrolls for this labor.', noneFinished: 'No scrolls fully read yet.' }
 const Meander = ({ className = '' }) => <span className={`olp-meander ${className}`} aria-hidden="true" />
 
 /* ---------- black-figure silhouettes (my own drawings) ---------- */
@@ -665,6 +667,7 @@ export default function Olympus({ m }) {
         {view === 'labors' && <Labors {...common} cat={cat} setCat={setCat} />}
         {view === 'oracle' && <Oracle {...common} />}
         {view === 'treasury' && <Treasury m={m} snap={snap} />}
+        {view === 'library' && <Books m={m} labels={BOOK_LABELS} />}
       </main>
 
       {open && <Editor g={open} patch={patch} goal={goal} onClose={closeGoal} />}

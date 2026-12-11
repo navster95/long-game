@@ -413,3 +413,26 @@
   .skin-fighter .board .sc { font-size: 17px; letter-spacing: .04em; }
   .skin-fighter .fgt-fx .call { font-size: 40px; }
 }
+
+/* ---- books (shared Books component, themed through --books-*) ---- */
+.skin-fighter {
+  --books-ink: var(--text); --books-muted: var(--text-2); --books-surface: var(--panel); --books-line: var(--line);
+  --books-accent: var(--accent); --books-accent-ink: var(--sel-ink); --books-danger: var(--danger);
+  --books-font: system-ui, -apple-system, "Segoe UI", sans-serif; --books-display-font: Impact, "Arial Black", system-ui, sans-serif;
+  --books-radius: 0px; --books-shadow: 5px 5px 0 var(--shadow);
+}
+.skin-fighter .books .bk-h1 { font: italic 900 clamp(30px, 4.6vw, 46px)/1 Impact, "Arial Black", system-ui, sans-serif; letter-spacing: .02em; text-transform: uppercase; transform: skewX(-7deg); transform-origin: left; text-shadow: 3px 3px 0 var(--hot); }
+.skin-fighter .books .bk-eyebrow { font: 800 12px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .14em; color: var(--hot); }
+.skin-fighter .books .bk-h2 b { font: 800 13px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .1em; text-transform: uppercase; }
+.skin-fighter .books .bk-card, .skin-fighter .books .bk-row { border-width: 3px; border-color: var(--ink); box-shadow: 3px 3px 0 var(--shadow); }
+.skin-fighter .books .bk-row.lifted { box-shadow: var(--books-shadow); }
+.skin-fighter .books .bk-btn, .skin-fighter .books .bk-chip, .skin-fighter .books .bk-fin { font-family: ui-monospace, Menlo, monospace; font-weight: 800; letter-spacing: .04em; }
+.skin-fighter .books .bk-num { font: italic 900 24px/1 Impact, "Arial Black", system-ui, sans-serif; color: var(--hot); }
+.skin-fighter .books .bk-next { font-family: ui-monospace, Menlo, monospace; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+@media (prefers-color-scheme: dark) { .skin-fighter .books .bk-card, .skin-fighter .books .bk-row { border-color: var(--line); } }
+@media (max-width: 859px) {
+  .skin-fighter .navb:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+.skin-fighter .books .bk-check input[type='checkbox'] { appearance: none; -webkit-appearance: none; display: grid; place-items: center; width: 20px; height: 20px; min-height: 0; padding: 0; border: 2px solid var(--books-muted); border-radius: 0; background: var(--books-surface); }
+.skin-fighter .books .bk-check input[type='checkbox']:checked { background: var(--books-accent); border-color: var(--books-accent); }
+.skin-fighter .books .bk-check input[type='checkbox']:checked::after { content: ''; width: 5px; height: 10px; margin-top: -2px; border: solid var(--books-accent-ink); border-width: 0 2px 2px 0; transform: rotate(45deg); }

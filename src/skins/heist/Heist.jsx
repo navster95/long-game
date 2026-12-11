@@ -3,6 +3,7 @@ import { MISSION, money, pct, date as fmtDate } from '../../mission.js'
 import { today, short, STALE_DAYS } from '../../derive.js'
 import { popXY } from '../../popover.js'
 import WealthChart from '../../WealthChart.jsx'
+import Books from '../../Books.jsx'
 import { dialAngle, heat, loot, crewStatus, tumblerPos, clockLeft } from './heist.js'
 import './heist.css'
 
@@ -27,6 +28,7 @@ const ICONS = {
   pencil: P('M4 20l1-4L16 5l3 3L8 19zM14 7l3 3'),
   close: P('M6 6l12 12M18 6L6 18'),
   eye: <><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="2.800" /></>,
+  book: P('M5 4h13v15H7a2 2 0 0 0-2 2zM5 19V4M9 8h6M9 11.500h6'),
   file: P('M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 15.500h6'),
   coin: <><circle cx="12" cy="12" r="8.500" /><path d="M9.500 9.500c.6-1.400 4.200-1.400 4.800.3s-4.800 1.600-4.800 3.600 4 2 4.900.6M12 6.500v1.400M12 16.100v1.400" /></>,
   vault: <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3.200" /><path d="M12 3v3M12 18v3M3 12h3M18 12h3" /></>,
@@ -45,7 +47,8 @@ const CREW = {
   apply: { plain: 'Apply', code: 'The Muscle', icon: 'wrench', no: '02', blurb: 'Does the heavy lifting on the night.' },
   side: { plain: 'Side Quests', code: 'The Wildcard', icon: 'joker', no: '03', blurb: 'Improvises. Chaos, but profitable.' },
 }
-const VIEWS = [['vault', 'The Vault', 'vault'], ['plan', 'The Plan', 'plan'], ['debrief', 'The Debrief', 'eye'], ['loot', 'The Loot', 'bars']]
+const VIEWS = [['vault', 'The Vault', 'vault'], ['plan', 'The Plan', 'plan'], ['debrief', 'The Debrief', 'eye'], ['loot', 'The Loot', 'bars'], ['books', 'The Intel', 'book']]
+const BOOK_LABELS = { eyebrow: 'Intel to study', title: 'The Reading List', sub: 'Case the briefing material in order. Each file notes which job it prepares you for.', add: 'File a briefing', queue: 'Study sequence', next: 'Study now', finished: 'Burned after reading', empty: 'The folder is empty. File your first briefing above.', noneFinished: 'Nothing burned yet.' }
 const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a']
 
 const Redact = ({ w = 6 }) => <span className="redact" aria-hidden="true" style={{ width: `${w}ch` }} />
@@ -631,6 +634,7 @@ export default function Heist({ m }) {
         {view === 'plan' && <PlanView {...common} cat={cat} setCat={setCat} />}
         {view === 'debrief' && <Debrief {...common} />}
         {view === 'loot' && <Loot m={m} snap={snap} />}
+        {view === 'books' && <Books m={m} labels={BOOK_LABELS} />}
       </main>
 
       {open && <CaseFile g={open} patch={patch} goal={goal} onClose={closeGoal} />}

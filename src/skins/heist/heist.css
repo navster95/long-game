@@ -459,3 +459,41 @@
   .skin-heist .fh.bot.flip { transform: none; }
   .skin-heist .tumbler.on .bolt { animation: none; }
 }
+
+/* ---------- books (shared Books component, themed through --books-*) ---------- */
+/* Header and form sit on the blueprint; each queue row is a manila folder, so rows get paper colours locally. */
+.skin-heist .books {
+  --books-ink: var(--text); --books-muted: var(--text-2); --books-surface: var(--sheet); --books-line: var(--line-2);
+  --books-accent: var(--gold); --books-accent-ink: var(--gold-ink); --books-danger: var(--stamp-ink);
+  --books-font: var(--stencil); --books-display-font: var(--mono); --books-radius: 3px; --books-shadow: var(--tip-shadow);
+}
+.skin-heist .books :is(.bk-row, .bk-done-row, .bk-empty) { --_ink: #241d0c; --_muted: #4a3f1f; --_line: rgba(36, 29, 12, .35); --_hover: rgba(36, 29, 12, .1); --_danger: #b3141c; --_accent: #8a5a00; }
+.skin-heist .books .bk-row { background: linear-gradient(#f0e1b3, #e3cd93); border: 0; border-left: 9px solid var(--gold-2); border-radius: 2px 8px 2px 2px; box-shadow: 0 6px 14px rgba(0, 10, 40, .35); color: #241d0c; color-scheme: light; }
+.skin-heist .books .bk-row:is(:hover, :focus-within) { background: linear-gradient(#f8ecc4, #ecd9a1); border-color: var(--gold); box-shadow: 0 0 0 3px #ffd23f, 0 0 0 5px #0a1630; }
+.skin-heist .books .bk-row.lifted { background: linear-gradient(#fff3cf, #f2dfa6); border-color: var(--gold); box-shadow: 0 0 0 3px #ffd23f, 0 0 0 5px #0a1630, 0 16px 28px rgba(0, 10, 40, .55); }
+.skin-heist .books .bk-row .bk-chip { background: #fff3cf; border: 1px solid rgba(36, 29, 12, .35); border-radius: 2px; }
+.skin-heist .books .bk-row .bk-next { --_accent: #b3141c; --_on: #fff; background: transparent; color: #b3141c; border: 2px solid #b3141c; border-radius: 2px; line-height: 14px; font: 900 10.5px/14px var(--mono); letter-spacing: .16em; transform: rotate(-3deg); }
+.skin-heist .books .bk-row .bk-num { color: #6b4a00; font-weight: 900; }
+.skin-heist .books .bk-row .bk-t { font-weight: 800; letter-spacing: .02em; }
+.skin-heist .books .bk-row .bk-handle { color: #4a3f1f; }
+.skin-heist .books .bk-slot { border-color: var(--gold); background: rgba(255, 210, 63, .14); border-radius: 3px; }
+.skin-heist .books .bk-empty { border: 1.5px dashed var(--line-2); color: var(--text-2); }
+.skin-heist .books .bk-eyebrow { font: 800 11px var(--mono); letter-spacing: .26em; color: var(--gold); }
+.skin-heist .books .bk-h1 { font: 900 clamp(32px, 4.6vw, 48px)/1 var(--stencil); letter-spacing: .08em; text-transform: uppercase; }
+.skin-heist .books .bk-h2, .skin-heist .books .bk-fin { font: 900 12px var(--stencil); letter-spacing: .26em; color: var(--gold); }
+.skin-heist .books .bk-h2::after { background: none; border-top: 1px dashed var(--line-2); height: 0; }
+.skin-heist .books .bk-card { background: var(--sheet); border: 1px solid var(--line-2); border-radius: 3px; }
+.skin-heist .books :is(.bk-field, .bk-chipbox) :is(input.bk-in, textarea.bk-in), .skin-heist .books .bk-chipbox { background: var(--field); border: 1.5px solid var(--line-2); border-radius: 2px; }
+.skin-heist .books .bk-chipbox input.bk-in, .skin-heist .books .bk-chipbox input.bk-in:is(:hover, :focus) { background: none; border: 0; }
+.skin-heist .books .bk-btn { border: 1.5px solid var(--line-2); border-radius: 4px; background: var(--btn-bg); font: 900 12px var(--stencil); letter-spacing: .14em; text-transform: uppercase; }
+.skin-heist .books .bk-btn:hover:not(:disabled) { background: var(--hover); border-color: var(--gold); }
+.skin-heist .books .bk-btn.primary { background: var(--gold); border-color: var(--gold-2); color: var(--gold-ink); }
+.skin-heist .books .bk-btn.primary:hover:not(:disabled) { background: #ffe58a; border-color: var(--gold-ink); }
+.skin-heist .books .bk-row .bk-btn { background: #f6ebc4; border-color: rgba(36, 29, 12, .62); }
+.skin-heist .books .bk-row .bk-btn.danger { color: #b3141c; border-color: #b3141c; }
+.skin-heist .books .bk-row .bk-note, .skin-heist .books .bk-row .bk-by { color: #4a3f1f; }
+.skin-heist .books .bk-row input.bk-in, .skin-heist .books .bk-row textarea.bk-in { background: #fff9e4; border-color: rgba(36, 29, 12, .5); color: #241d0c; }
+.skin-heist .books .bk-row .bk-field > span, .skin-heist .books .bk-row .bk-field > label { color: #4a3f1f; }
+.skin-heist .books .bk-row .bk-chipbox { background: #fff9e4; border-color: rgba(36, 29, 12, .5); }
+.skin-heist .books .bk-row .bk-check input[type='checkbox'] { accent-color: #6b4a00; }
+@media (max-width: 860px) { .skin-heist .tabs { grid-template-columns: repeat(5, 1fr); } .skin-heist .tab { padding: 0 2px; font-size: 10px; letter-spacing: .04em; } }

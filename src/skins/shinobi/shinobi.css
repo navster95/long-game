@@ -286,3 +286,32 @@
 }
 .skin-shinobi input[type=date]:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
 .skin-shinobi input[type=range]:hover { accent-color: var(--accent); filter: saturate(1.3); }
+
+/* ---- books (shared Books component, themed through --books-*) ---- */
+.skin-shinobi {
+  --books-ink: var(--text); --books-muted: var(--text-2); --books-surface: var(--card); --books-line: var(--line);
+  --books-accent: var(--accent); --books-accent-ink: var(--accent-ink); --books-danger: var(--bad);
+  --books-radius: 8px; --books-shadow: var(--popover-shadow);
+}
+.skin-shinobi .books .bk-h1 { font-size: 34px; font-weight: 900; font-style: italic; letter-spacing: .02em; line-height: 1.05; text-shadow: 2px 2px 0 color-mix(in srgb, var(--accent) 35%, transparent); }
+.skin-shinobi .books .bk-eyebrow { color: var(--text-2); font-weight: 750; }
+.skin-shinobi .books .bk-sub { font-size: 15px; }
+.skin-shinobi .books .bk-h2 { color: var(--text); font-weight: 900; }
+.skin-shinobi .books .bk-card { border: 2px solid var(--wood-2); box-shadow: 0 3px 0 var(--wood-2); }
+.skin-shinobi .books .bk-row { border: 2px solid var(--line); box-shadow: inset 5px 0 0 var(--wood); padding-left: 10px; }
+.skin-shinobi .books .bk-row:hover, .skin-shinobi .books .bk-row:focus-within { background: var(--card-2); border-color: var(--accent); }
+.skin-shinobi .books .bk-row.lifted { border-color: var(--accent); background: var(--card-2); }
+.skin-shinobi .books .bk-t { font-weight: 800; }
+.skin-shinobi .books .bk-num { color: var(--accent); font-style: italic; font-weight: 900; }
+.skin-shinobi .books .bk-btn { border: 2px solid var(--wood-2); background: var(--card-2); font-weight: 800; }
+.skin-shinobi .books .bk-btn.primary { background: repeating-linear-gradient(176deg, var(--wood) 0 7px, var(--wood-2) 7px 8px); color: var(--wood-ink); border-color: var(--wood-2); }
+.skin-shinobi .books .bk-btn.primary:hover:not(:disabled) { background: repeating-linear-gradient(176deg, var(--wood) 0 7px, var(--wood-2) 7px 8px); filter: brightness(1.15); border-color: var(--accent); }
+.skin-shinobi .books .bk-btn.danger { border-color: var(--bad); }
+.skin-shinobi .books .bk-chip { background: var(--card-2); }
+.skin-shinobi .books .bk-next { background: var(--accent); color: var(--accent-ink); }
+.skin-shinobi .books .bk-check input[type='checkbox'] { width: 18px; height: 18px; min-height: 0; padding: 0; margin: 0; border: 0; background: none; box-shadow: none; }
+.skin-shinobi .books input.bk-in:hover { border-color: var(--accent); box-shadow: none; }
+.skin-shinobi .books .bk-chipbox input.bk-in:hover { box-shadow: none; }
+.skin-shinobi .books :is(button, input, textarea):focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+@media (max-width: 560px) { .skin-shinobi .books .bk-h1 { font-size: 28px; } }
+.skin-shinobi .books .bk-chipbox input.bk-in, .skin-shinobi .books .bk-chipbox input.bk-in:is(:hover, :focus) { min-height: 28px; padding: 2px 4px; border: 0; background: none; box-shadow: none; }

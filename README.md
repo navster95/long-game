@@ -24,6 +24,7 @@
 - **Goals** in three flavors: *Learn*, *Apply* and *Side Quests*.
 - **Net-worth snapshots** with pace math that doesn't flatter you.
 - **A review page** for what's overdue, stalled or almost done.
+- **A reading list** you order by drag and drop, with labels for what each book is for.
 - **Any target, any currency**, including INR with lakh/crore.
 
 ## 🎨 13 themes
