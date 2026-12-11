@@ -103,7 +103,9 @@ Open <http://localhost:5173> and log your first snapshot.
 
 ## ⚙️ Configuration
 
-Set these in `.env.local` and restart the dev server (Vite reads env at startup). Invalid values fall back to the default with a console warning.
+On first run the app asks for your mission: a name, a target, a deadline and a currency. Change it anytime with the ⚙️ button next to the theme picker. It is stored in the same local database as your goals and snapshots.
+
+The `.env.local` values below are optional. They only pre-fill the setup form (restart the dev server after editing, since Vite reads env at startup). Invalid values fall back to the default with a console warning.
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
@@ -146,7 +148,7 @@ The default filename is `mission2041.db`, kept so existing data keeps working.
 
 ```
 api.js              SQLite-backed API, mounted inside Vite
-src/mission.js      Mission config (env), countdown and pace math, money formatting
+src/mission.js      Mission config, setup validation, countdown and pace math, money formatting
 src/derive.js       Derived numbers: milestones, timeline, pace, categories
 src/data.js         useMission(): the single data source for every theme
 src/App.jsx         Theme registry and switcher

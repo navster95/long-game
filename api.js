@@ -1,6 +1,7 @@
 import { DatabaseSync } from 'node:sqlite'
 import { mkdirSync } from 'node:fs'
 import { join } from 'node:path'
+import { validateMission } from './src/mission.js'
 
 const dir = join(import.meta.dirname, 'data')
 mkdirSync(dir, { recursive: true })
@@ -24,6 +25,14 @@ db.exec(`
     date text not null,
     amount real not null,
     note text not null default ''
+  );
+  create table if not exists settings (
+    id integer primary key check (id = 1),
+    name text not null,
+    target real not null,
+    deadline text not null,
+    currency text not null,
+    updated_at text not null default ${NOW}
   );
 `)
 
@@ -88,6 +97,18 @@ const ORDER = { goals: `done, coalesce(due, '9999'), created_at desc`, snapshots
 export async function api(req, res) {
   try {
     const [, table, id] = new URL(req.url, 'http://x').pathname.split('/')
+    if (table === 'settings' && !id) {
+      if (req.method === 'GET') return send(res, 200, db.prepare('select * from settings where id = 1').get() ?? null)
+      if (req.method === 'PUT') {
+        const { ok, value, errors } = validateMission(await readBody(req))
+        if (!ok) return send(res, 400, { error: Object.values(errors)[0], errors })
+        const row = db.prepare(`insert into settings (id, name, target, deadline, currency) values (1, ?, ?, ?, ?)
+          on conflict (id) do update set name = excluded.name, target = excluded.target, deadline = excluded.deadline,
+          currency = excluded.currency, updated_at = ${NOW} returning *`).get(value.name, value.target, value.deadline, value.currency)
+        return send(res, 200, row)
+      }
+      return send(res, 405, { error: 'method not allowed' })
+    }
     if (!(table in ORDER)) return send(res, 404, { error: 'not found' })
 
     if (!id && req.method === 'GET') return send(res, 200, db.prepare(`select * from ${table} order by ${ORDER[table]}`).all())

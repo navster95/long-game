@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { MISSION } from './mission.js'
+import Setup from './Setup.jsx'
 import { useMission } from './data.js'
 import Voyage from './skins/voyage/Voyage.jsx'
 import Quest from './skins/quest/Quest.jsx'
@@ -41,10 +43,17 @@ export default function App() {
   })
   const choose = (k) => { setSkin(k); try { localStorage.setItem(KEY, k) } catch { /* private mode: just don't persist */ } }
   const { Skin } = SKINS[skin]
+  const [editing, setEditing] = useState(false)
+  const dlg = useRef(null)
+  useEffect(() => { if (editing && !dlg.current.open) dlg.current.showModal() }, [editing])
   return (
     <>
       <Skin m={m} />
+      <dialog ref={dlg} className="setup-dialog" aria-label="Mission settings" onClose={() => setEditing(false)}>
+        {editing && <Setup initial={MISSION} onCancel={() => dlg.current.close()} />}
+      </dialog>
       <div className="skin-switch">
+        <button className="gear" aria-label="Mission settings" title="Mission settings" onClick={() => setEditing(true)}>⚙️</button>
         <select aria-label="Theme" value={skin} onChange={(e) => choose(e.target.value)}>
           {GROUPS.map(([g, keys]) => (
             <optgroup key={g} label={g}>{keys.map((k) => <option key={k} value={k}>{SKINS[k].label}</option>)}</optgroup>
