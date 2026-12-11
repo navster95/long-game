@@ -89,17 +89,16 @@ Your numbers are nobody's business, so Long Game keeps them that way.
 
 ## 🚀 Quick start
 
-You need **Node 22.13 or newer** (it uses the built-in `node:sqlite`, so there is no database to install).
+You need **Node 22.13 or newer**. That's it: no database to install, no config files.
 
 ```sh
 git clone https://github.com/navster95/long-game.git
 cd long-game
 npm install
-cp .env.example .env.local   # then edit it: name, target, deadline, currency
 npm run dev
 ```
 
-Open <http://localhost:5173> and log your first snapshot.
+Open <http://localhost:5173>, name your mission, and you're playing.
 
 ## ⚙️ Configuration
 
