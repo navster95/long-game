@@ -5,7 +5,7 @@ import { validateMission } from './src/mission.js'
 
 const dir = join(import.meta.dirname, 'data')
 mkdirSync(dir, { recursive: true })
-const db = new DatabaseSync(process.env.MISSION_DB || join(dir, 'mission2041.db'))
+const db = new DatabaseSync(process.env.MISSION_DB || join(dir, 'long-game.db'))
 const NOW = `(strftime('%Y-%m-%dT%H:%M:%fZ','now'))`
 db.exec(`
   create table if not exists goals (

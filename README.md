@@ -138,7 +138,7 @@ Milestones and chart scales are derived from the target, so a goal of 50 thousan
 
 Copy the database file in `data/`. That is the whole backup. To keep it somewhere else, set `MISSION_DB=/path/to/file.db` when you start the server.
 
-The default filename is `mission2041.db`, kept so existing data keeps working.
+The default file is `data/long-game.db`.
 
 </details>
 
