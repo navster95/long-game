@@ -1,0 +1,22 @@
+/* Global only: reset, focus ring, a11y helpers, skin switcher. Everything visual lives in src/skins/<skin>/<skin>.css under its root class. */
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent, #007aff) 55%, transparent); outline-offset: 1px; border-radius: 6px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* skin switcher: opaque dark pill with a native select, identical over any skin and colour mode */
+.skin-switch { position: fixed; right: 8px; bottom: 8px; z-index: 1000; border-radius: 999px; background: #151a22; border: 1px solid rgba(255, 255, 255, 0.28); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); }
+.skin-switch select {
+  -webkit-appearance: none; appearance: none; display: block; min-height: 30px; max-width: 170px; padding: 0 30px 0 14px; border: 0; border-radius: 999px; cursor: pointer;
+  background: #151a22 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23e8ebf1' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center;
+  color: #e8ebf1; font: 600 12px/1 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; transition: background-color 0.12s;
+}
+.skin-switch select:hover { background-color: #343c4c; }
+.skin-switch select:focus-visible { outline: 3px solid #ffd23f; outline-offset: 2px; box-shadow: 0 0 0 1px #000; }
+.skin-switch option, .skin-switch optgroup { background: #151a22; color: #e8ebf1; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,346 @@
+/* Space Voyage skin. Everything scoped to .skin-voyage; keyframes prefixed voy-. */
+.skin-voyage {
+  --font: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  /* dawn / twilight sky (light) */
+  --bg-0: #c9d4f2; --sky-a: #c2cef2; --sky-b: #e8e0f5; --sky-c: #fcdcc6; --sky-glow: rgba(255, 196, 150, 0.55); --limb: rgba(255, 214, 170, 0.8);
+  --star: 62, 76, 150; --star-o: 0.55;
+  --text: #141a40; --text-2: #38406b; --text-3: #4a5280;
+  --card: rgba(255, 255, 255, 0.62); --card-solid: #f6f2fa; --card-2: rgba(255, 255, 255, 0.5);
+  --line: rgba(30, 40, 110, 0.16); --line-2: rgba(30, 40, 110, 0.3);
+  --hover: rgba(30, 40, 120, 0.09); --sel: rgba(30, 40, 120, 0.15);
+  --accent: #b34700; --accent-ink: #fff; --planet-hi: #ffd9a8; --halo: rgba(246, 240, 250, 0.9);
+  --good: #14703f; --warn: #ac2a1f;
+  --learn: #007aff; --apply: #c93400; --side: #8944ab;
+  --popover-shadow: 0 10px 30px rgba(30, 40, 110, 0.25);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 10px 30px -12px rgba(40, 50, 120, 0.25);
+  --field: rgba(255, 255, 255, 0.7);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  .skin-voyage {
+    --bg-0: #070a20; --sky-a: #050719; --sky-b: #0b1030; --sky-c: #151a46; --sky-glow: rgba(108, 90, 220, 0.2); --limb: rgba(255, 150, 90, 0.28);
+    --star: 232, 238, 255; --star-o: 1;
+    --text: #eef1ff; --text-2: #b0b8e0; --text-3: #959fcf;
+    --card: rgba(18, 24, 62, 0.58); --card-solid: #131a44; --card-2: rgba(18, 24, 62, 0.4);
+    --line: rgba(190, 205, 255, 0.15); --line-2: rgba(190, 205, 255, 0.32);
+    --hover: rgba(160, 180, 255, 0.12); --sel: rgba(160, 180, 255, 0.2);
+    --accent: #ffc873; --accent-ink: #1b1204; --planet-hi: #fff1d2; --halo: rgba(7, 10, 32, 0.9);
+    --good: #6fe3a5; --warn: #ff9f8c;
+    --learn: #0a84ff; --apply: #d9800b; --side: #bf5af2;
+    --popover-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
+    --shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 12px 34px -14px rgba(0, 0, 0, 0.6);
+    --field: rgba(8, 12, 40, 0.6);
+    color-scheme: dark;
+  }
+}
+
+.skin-voyage { position: relative; min-height: 100%; font: 14px/1.45 var(--font); color: var(--text); letter-spacing: 0.005em; -webkit-font-smoothing: antialiased; }
+.skin-voyage * { min-width: 0; }
+.skin-voyage .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.skin-voyage :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; border-radius: 8px; }
+.skin-voyage button, .skin-voyage input, .skin-voyage textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+.skin-voyage h1, .skin-voyage h2, .skin-voyage h3, .skin-voyage p, .skin-voyage ul { margin: 0; padding: 0; }
+.skin-voyage ul { list-style: none; }
+.skin-voyage .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skin-voyage .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-2); }
+
+/* ---------- sky ---------- */
+.skin-voyage .sky { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: linear-gradient(180deg, var(--sky-a) 0%, var(--sky-b) 55%, var(--sky-c) 100%); }
+.skin-voyage .sky .glow { position: absolute; inset: 0; background: radial-gradient(60% 50% at 82% 8%, var(--sky-glow), transparent 70%), radial-gradient(50% 40% at 8% 70%, var(--sky-glow), transparent 70%); opacity: 0.8; }
+.skin-voyage .sky .limb { position: absolute; left: -20%; right: -20%; bottom: -78vh; height: 90vh; border-radius: 50%; background: radial-gradient(closest-side, transparent 92%, var(--limb) 99.2%, transparent 100%); filter: blur(1px); opacity: 0.9; }
+.skin-voyage .sky .stars { position: absolute; left: 0; top: 0; width: 110vw; height: 110vh; opacity: var(--star-o); }
+.skin-voyage .sky .far { animation: voy-drift 420s linear infinite alternate; }
+.skin-voyage .sky .near { animation: voy-drift 260s linear infinite alternate-reverse, voy-twinkle 6s ease-in-out infinite; }
+@keyframes voy-drift { to { transform: translate3d(-9vw, -6vh, 0); } }
+@keyframes voy-twinkle { 50% { opacity: calc(var(--star-o) * 0.55); } }
+
+.skin-voyage .shell { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 18px 28px 84px; }
+
+/* ---------- bridge (top bar) ---------- */
+.skin-voyage .bridge { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px 24px; padding: 6px 4px 18px; }
+.skin-voyage .brand { display: flex; align-items: center; gap: 10px; color: var(--text); }
+.skin-voyage .brand span { display: flex; flex-direction: column; line-height: 1.15; }
+.skin-voyage .brand b { font-size: 15px; font-weight: 650; letter-spacing: 0.1em; text-transform: uppercase; }
+.skin-voyage .brand small { font-size: 11px; color: var(--text-2); letter-spacing: 0.08em; }
+.skin-voyage .bridge nav { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 22px; padding-top: 6px; border-top: 1px solid var(--line); }
+.skin-voyage .nav-group { display: flex; flex-wrap: wrap; gap: 4px; }
+.skin-voyage .nav-group.decks { padding-left: 22px; border-left: 1px solid var(--line); }
+.skin-voyage .nav { display: inline-flex; align-items: center; gap: 9px; min-height: 40px; padding: 4px 12px; border: 1px solid transparent; border-radius: 12px; background: none; color: var(--text-2); text-align: left; transition: background 0.15s, color 0.15s, border-color 0.15s; }
+.skin-voyage .nav-t { display: flex; flex-direction: column; line-height: 1.15; }
+.skin-voyage .nav-l { font-weight: 600; font-size: 14px; }
+.skin-voyage .nav-s { font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); }
+.skin-voyage .nav:hover { background: var(--hover); color: var(--text); }
+.skin-voyage .nav.active { color: var(--text); background: var(--sel); border-color: var(--line-2); box-shadow: inset 0 -2px 0 var(--accent); }
+.skin-voyage .nav.learn svg { color: var(--learn); } .skin-voyage .nav.apply svg { color: var(--apply); } .skin-voyage .nav.side svg { color: var(--side); }
+.skin-voyage .count { font: 600 11px var(--mono); min-width: 20px; padding: 1px 6px; text-align: center; border-radius: 999px; background: var(--hover); color: var(--text-2); }
+
+/* ---------- common ---------- */
+.skin-voyage .stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; }
+.skin-voyage .has-inspector .stage { grid-template-columns: minmax(0, 1fr) 340px; }
+.skin-voyage .toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 18px; margin: 10px 0 22px; }
+.skin-voyage .toolbar > div:first-child { flex: 1 1 240px; }
+.skin-voyage h1 { font-size: 40px; font-weight: 300; letter-spacing: -0.02em; line-height: 1.05; margin-top: 4px; }
+.skin-voyage .sub { color: var(--text-2); margin-top: 6px; }
+.skin-voyage .toolbar-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.skin-voyage .sec { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin: 34px 0 12px; font-size: 11px; font-weight: 650; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-2); }
+.skin-voyage .sec::after { content: ''; flex: 1 1 24px; height: 1px; background: var(--line); order: 9; min-width: 24px; align-self: center; }
+.skin-voyage .sec em { font-style: normal; color: var(--text-3); letter-spacing: 0.08em; text-transform: none; font-size: 12px; font-weight: 500; }
+.skin-voyage .sec-sub { text-transform: none; letter-spacing: 0.01em; font-weight: 400; font-size: 12px; color: var(--text-3); order: 8; }
+.skin-voyage .empty, .skin-voyage .hint { color: var(--text-2); padding: 28px 4px; }
+.skin-voyage .empty-card { padding: 22px; border: 1px dashed var(--line-2); border-radius: 18px; color: var(--text-2); text-align: center; }
+.skin-voyage .empty-card.small { padding: 14px; font-size: 13px; }
+.skin-voyage .panel { background: var(--card); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.skin-voyage .toast { display: flex; gap: 10px; align-items: center; padding: 10px 14px; margin-bottom: 14px; border-radius: 14px; background: var(--card-solid); border: 1px solid var(--warn); color: var(--text); }
+
+.skin-voyage .btn { min-height: 36px; padding: 6px 16px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card-2); color: var(--text); font-weight: 600; transition: background 0.15s, border-color 0.15s, color 0.15s; }
+.skin-voyage .btn:hover:not(:disabled) { background: var(--hover); border-color: var(--text-2); }
+.skin-voyage .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.skin-voyage .btn.primary:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 82%, var(--text)); border-color: transparent; }
+.skin-voyage .btn.danger { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 55%, transparent); background: none; }
+.skin-voyage .btn.danger:hover { background: color-mix(in srgb, var(--warn) 16%, transparent); border-color: var(--warn); }
+.skin-voyage .btn:disabled { opacity: 0.45; cursor: default; }
+.skin-voyage .btn.wide { width: 100%; }
+.skin-voyage .link { background: none; border: 0; padding: 4px 6px; min-height: 24px; color: var(--text); text-decoration: underline; text-underline-offset: 3px; border-radius: 6px; }
+.skin-voyage .link:hover { background: var(--hover); }
+.skin-voyage .icon-btn { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; border: 0; background: none; color: var(--text-2); transition: background 0.15s, color 0.15s; }
+.skin-voyage .icon-btn:hover { background: var(--hover); color: var(--text); }
+.skin-voyage .icon-btn.danger:hover { color: var(--warn); background: color-mix(in srgb, var(--warn) 15%, transparent); }
+.skin-voyage input[type='text'], .skin-voyage input:not([type]), .skin-voyage input[type='number'], .skin-voyage input[type='date'], .skin-voyage textarea { background: var(--field); border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; min-height: 34px; transition: border-color 0.15s, background 0.15s; }
+.skin-voyage input:hover, .skin-voyage textarea:hover { border-color: var(--line-2); }
+.skin-voyage input:focus-visible, .skin-voyage textarea:focus-visible { outline-offset: 0; border-color: var(--text-2); }
+.skin-voyage input::placeholder, .skin-voyage textarea::placeholder { color: var(--text-3); }
+
+.skin-voyage .segmented { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--card-2); border: 1px solid var(--line); }
+.skin-voyage .segmented button { min-height: 28px; padding: 3px 14px; border: 0; border-radius: 999px; background: none; color: var(--text-2); font-weight: 550; white-space: nowrap; transition: background 0.15s, color 0.15s; }
+.skin-voyage .segmented button:hover { background: var(--hover); color: var(--text); }
+.skin-voyage .segmented button.on { background: var(--text); color: var(--bg-0); }
+.skin-voyage .segmented button.on:hover { background: var(--text); }
+.skin-voyage .segmented button:focus-visible { outline-offset: 1px; border-radius: 999px; }
+
+/* ---------- orbit gauge ---------- */
+.skin-voyage .orbit { flex: none; overflow: visible; --c: var(--accent); }
+.skin-voyage .orbit.learn { --c: var(--learn); } .skin-voyage .orbit.apply { --c: var(--apply); } .skin-voyage .orbit.side { --c: var(--side); }
+.skin-voyage .o-track { fill: none; stroke: var(--line-2); }
+.skin-voyage .o-arc { fill: none; stroke: var(--c); stroke-linecap: round; transition: stroke-dasharray 0.5s ease; }
+.skin-voyage .o-planet { fill: var(--c); stroke: var(--card-solid); stroke-width: 1.5; }
+.skin-voyage .o-glyph path { fill: none; stroke: var(--text-2); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.skin-voyage .o-num { fill: var(--text); font: 600 17px var(--mono); }
+.skin-voyage .o-tick { fill: none; stroke: var(--text-3); stroke-width: 0; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- hero ---------- */
+.skin-voyage .cockpit { position: relative; }
+.skin-voyage .hero { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px 40px; margin: 8px 0 0; }
+.skin-voyage .hero-main { flex: 1 1 420px; }
+.skin-voyage .big { font-size: clamp(44px, 8vw, 84px); font-weight: 200; letter-spacing: -0.035em; line-height: 1; margin: 8px 0 8px; font-variant-numeric: tabular-nums; }
+.skin-voyage .of { color: var(--text-2); font-size: 14px; }
+.skin-voyage .of b { color: var(--text); font-family: var(--mono); font-weight: 600; }
+.skin-voyage .ask { font-size: clamp(32px, 5vw, 52px); font-weight: 250; letter-spacing: -0.025em; margin: 8px 0; }
+.skin-voyage .hero .line { color: var(--text-2); max-width: 46ch; }
+.skin-voyage .start { display: flex; align-items: center; gap: 8px; margin-top: 18px; padding: 6px 6px 6px 16px; border-radius: 999px; background: var(--card); border: 1px solid var(--line-2); max-width: 420px; box-shadow: var(--shadow); }
+.skin-voyage .start input { flex: 1; border: 0; background: none; min-height: 36px; font-size: 17px; font-family: var(--mono); padding: 0 4px; }
+.skin-voyage .start input:focus-visible { outline: none; }
+.skin-voyage .start:focus-within { border-color: var(--text-2); }
+.skin-voyage .mclock { text-align: right; flex: 0 1 auto; }
+.skin-voyage .mclock .t { font: 300 clamp(26px, 3.6vw, 40px) var(--mono); letter-spacing: -0.02em; margin: 8px 0 4px; }
+.skin-voyage .mclock .of { font-size: 13px; }
+
+/* ---------- flight path ---------- */
+.skin-voyage .flight { margin: 6px 0 0; }
+.skin-voyage .flight-box { position: relative; width: 100%; }
+.skin-voyage .flight svg { position: absolute; inset: 0; overflow: visible; }
+.skin-voyage .fp-course { fill: none; stroke: var(--text-3); stroke-width: 1.5; stroke-dasharray: 1 7; stroke-linecap: round; }
+.skin-voyage .fp-trail { fill: none; stroke-width: 3.2; stroke-linecap: round; }
+.skin-voyage .fp-trail-glow { fill: none; stroke: var(--accent); stroke-width: 10; opacity: 0.14; stroke-linecap: round; filter: blur(3px); }
+.skin-voyage .fp-way { fill: var(--text-3); }
+.skin-voyage .fp-way.past { fill: var(--accent); opacity: 0.8; }
+.skin-voyage .fp-way.now { fill: var(--card-solid); stroke: var(--accent); stroke-width: 1.8; }
+.skin-voyage .fp-year { fill: var(--text-2); font: 500 11px var(--mono); paint-order: stroke; stroke: var(--halo); stroke-width: 3px; }
+.skin-voyage .fp-ms .body { transition: stroke-width 0.15s, r 0.15s; }
+.skin-voyage .fp-ms.lit .body { fill: url(#voy-lit); stroke: var(--planet-hi); stroke-width: 1; }
+.skin-voyage .fp-ms.dim .body { fill: var(--bg-0); fill-opacity: 0.5; stroke: var(--text-3); stroke-width: 1.4; }
+.skin-voyage .fp-ms .ring { fill: none; stroke: var(--text-3); stroke-width: 1.3; }
+.skin-voyage .fp-ms.lit .ring { stroke: var(--accent); }
+.skin-voyage .fp-ms.on .body { stroke: var(--text); stroke-width: 2.2; }
+.skin-voyage .fp-ms .lbl { font: 600 12.5px var(--mono); fill: var(--text); paint-order: stroke; stroke: var(--halo); stroke-width: 4px; stroke-linejoin: round; }
+.skin-voyage .fp-ms.dim .lbl { fill: var(--text-2); font-weight: 500; }
+.skin-voyage .fp-ms .sub { font: 500 10.5px var(--mono); fill: var(--text-2); paint-order: stroke; stroke: var(--halo); stroke-width: 4px; stroke-linejoin: round; }
+.skin-voyage .fp-ghost circle { fill: none; stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 3 3; opacity: 0.8; }
+.skin-voyage .fp-ghost text { font: 600 9.5px var(--font); letter-spacing: 0.14em; text-transform: uppercase; fill: var(--text-2); paint-order: stroke; stroke: var(--halo); stroke-width: 3px; }
+.skin-voyage .fp-ship .hull { fill: var(--text); stroke: var(--accent); stroke-width: 1.4; stroke-linejoin: round; }
+.skin-voyage .fp-ship .cabin { fill: var(--accent); }
+.skin-voyage .fp-ship .flame { fill: var(--accent); transform-origin: -9px 0; animation: voy-flame 0.7s ease-in-out infinite alternate; }
+.skin-voyage .fp-ship .pulse { fill: none; stroke: var(--accent); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: voy-pulse 2.8s ease-out infinite; }
+.skin-voyage .fp-ship.idle { opacity: 0.55; } .skin-voyage .fp-ship.idle .flame { display: none; }
+.skin-voyage .fp-you { font: 700 10px var(--font); letter-spacing: 0.2em; fill: var(--accent); paint-order: stroke; stroke: var(--halo); stroke-width: 3px; }
+.skin-voyage .fp-pad { font: 500 11px var(--font); letter-spacing: 0.14em; text-transform: uppercase; fill: var(--text-2); }
+@keyframes voy-flame { to { transform: scaleX(0.6); opacity: 0.75; } }
+@keyframes voy-pulse { from { transform: scale(0.5); opacity: 0.9; } to { transform: scale(1.9); opacity: 0; } }
+
+.skin-voyage .hot { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; border: 1.5px solid transparent; background: none; padding: 0; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+.skin-voyage .hot:hover, .skin-voyage .hot.on { border-color: var(--text-2); background: var(--hover); }
+.skin-voyage .hot.pinned { border-color: var(--text); background: var(--sel); }
+.skin-voyage .hot:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; border-radius: 50%; }
+.skin-voyage .fp-pop { position: absolute; z-index: 5; pointer-events: none; min-width: 170px; max-width: 240px; padding: 10px 12px; border-radius: 12px; background: var(--card-solid); border: 1px solid var(--line-2); box-shadow: var(--popover-shadow); font-size: 12px; color: var(--text-2); animation: voy-pop 0.12s ease-out; }
+.skin-voyage .fp-pop b { display: block; color: var(--text); font-size: 13px; margin-bottom: 3px; font-family: var(--mono); }
+@keyframes voy-pop { from { opacity: 0; } }
+.skin-voyage .fp-cap { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 4px; font-size: 12px; color: var(--text-2); }
+.skin-voyage .fp-cap .grow { margin-left: auto; color: var(--text-3); }
+.skin-voyage .fp-cap .k { display: inline-block; vertical-align: middle; margin-right: 6px; }
+.skin-voyage .k.trail { width: 18px; height: 3px; border-radius: 2px; background: var(--accent); }
+.skin-voyage .k.course { width: 18px; border-top: 2px dotted var(--text-3); }
+.skin-voyage .k.planet { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.skin-voyage .k.outline { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--text-3); }
+.skin-voyage .k.ghost { width: 11px; height: 11px; border-radius: 50%; border: 1.5px dashed var(--text); }
+
+/* ---------- telemetry ---------- */
+.skin-voyage .telemetry { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 18px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: var(--shadow); }
+.skin-voyage .tel { display: flex; flex-direction: column; gap: 3px; padding: 16px 20px; border-left: 1px solid var(--line); }
+.skin-voyage .tel:first-child { border-left: 0; }
+.skin-voyage .tel .k { font-size: 10.5px; font-weight: 650; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-2); }
+.skin-voyage .tel b { font-size: 20px; font-weight: 500; letter-spacing: -0.01em; }
+.skin-voyage .tel b.mono { font-size: 22px; font-weight: 450; }
+.skin-voyage .tel b i { font-style: normal; color: var(--text-3); }
+.skin-voyage .tel .n { font-size: 12px; color: var(--text-2); }
+.skin-voyage .tel.ahead b { color: var(--good); } .skin-voyage .tel.behind b { color: var(--warn); }
+
+/* ---------- decks ---------- */
+.skin-voyage .decks-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.skin-voyage .deck { --c: var(--accent); width: 100%; display: flex; align-items: center; gap: 16px; padding: 18px; text-align: left; border-radius: 20px; border: 1px solid var(--line); background: var(--card); box-shadow: var(--shadow); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); position: relative; overflow: hidden; transition: background 0.15s, border-color 0.15s; }
+.skin-voyage .deck.learn { --c: var(--learn); } .skin-voyage .deck.apply { --c: var(--apply); } .skin-voyage .deck.side { --c: var(--side); }
+.skin-voyage .deck::before { content: ''; position: absolute; left: 0; top: 18px; bottom: 18px; width: 3px; border-radius: 0 3px 3px 0; background: var(--c); }
+.skin-voyage .deck:hover { background: color-mix(in srgb, var(--c) 12%, var(--card)); border-color: var(--c); }
+.skin-voyage .deck-t { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.skin-voyage .deck-n { font-size: 20px; font-weight: 500; letter-spacing: -0.01em; }
+.skin-voyage .deck-m { font-size: 12px; color: var(--text-2); }
+.skin-voyage .deck-p { font-size: 18px; color: var(--text-2); align-self: flex-start; }
+
+/* ---------- objective log ---------- */
+.skin-voyage .log { border-radius: 20px; border: 1px solid var(--line); background: var(--card); box-shadow: var(--shadow); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); overflow: hidden; }
+.skin-voyage .row { --c: var(--accent); display: flex; align-items: center; gap: 4px; padding: 4px 8px 4px 10px; border-top: 1px solid var(--line); position: relative; }
+.skin-voyage .row:first-child { border-top: 0; }
+.skin-voyage .row.learn { --c: var(--learn); } .skin-voyage .row.apply { --c: var(--apply); } .skin-voyage .row.side { --c: var(--side); }
+.skin-voyage .row.sel { background: var(--sel); box-shadow: inset 3px 0 0 var(--c); }
+.skin-voyage .check { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 0; background: none; padding: 0; transition: background 0.15s; }
+.skin-voyage .check:hover { background: var(--hover); }
+.skin-voyage .check:hover .o-track { stroke: var(--c); }
+.skin-voyage .check:focus-visible { border-radius: 50%; }
+.skin-voyage .row.done .o-track { fill: var(--c); stroke: var(--c); }
+.skin-voyage .row.done .o-arc { stroke: var(--c); }
+.skin-voyage .row.done .check:hover .o-track { fill: color-mix(in srgb, var(--c) 78%, var(--text)); }
+.skin-voyage .row.done .o-tick { stroke: var(--bg-0); stroke-width: 2.6; }
+.skin-voyage .row.done .o-planet { display: none; }
+.skin-voyage .row-body { flex: 1; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 10px; border: 0; border-radius: 12px; background: none; text-align: left; transition: background 0.15s; }
+.skin-voyage .row-body:hover { background: var(--hover); }
+.skin-voyage .row.sel .row-body:hover { background: var(--sel); }
+.skin-voyage .row-text { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.skin-voyage .row-title { font-weight: 550; font-size: 15px; overflow-wrap: anywhere; }
+.skin-voyage .row.done .row-title { color: var(--text-2); text-decoration: line-through; text-decoration-color: var(--text-3); }
+.skin-voyage .row-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; font-size: 12px; color: var(--text-2); }
+.skin-voyage .code { font: 500 11px var(--mono); letter-spacing: 0.06em; color: var(--text-3); }
+.skin-voyage .chip { display: inline-flex; align-items: center; gap: 5px; }
+.skin-voyage .chip svg { color: var(--c); }
+.skin-voyage .overdue { color: var(--warn); font-weight: 600; }
+.skin-voyage .note-preview { max-width: 28ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-3); }
+.skin-voyage .readout { color: var(--text-2); font-size: 13px; flex: none; }
+.skin-voyage .row.new form { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 8px; }
+.skin-voyage .row.new .plus { width: 36px; text-align: center; font-size: 22px; font-weight: 300; color: var(--text-2); }
+.skin-voyage .row.new input:first-of-type { flex: 1; border-color: transparent; background: none; font-size: 15px; }
+.skin-voyage .row.new input:first-of-type:hover { background: var(--hover); }
+.skin-voyage .row.new input:first-of-type:focus-visible { background: var(--field); border-color: var(--text-2); }
+.skin-voyage .deckpage .toolbar { align-items: center; }
+.skin-voyage .deckpage h1::after { content: ''; display: block; width: 44px; height: 3px; margin-top: 10px; border-radius: 3px; background: var(--c, var(--accent)); }
+.skin-voyage .deckpage.learn { --c: var(--learn); } .skin-voyage .deckpage.apply { --c: var(--apply); } .skin-voyage .deckpage.side { --c: var(--side); }
+.skin-voyage .deck-gauge { display: flex; align-items: center; gap: 12px; order: 3; color: var(--text-2); font-size: 12px; }
+.skin-voyage .toolbar .deck-gauge { margin-left: auto; }
+
+/* ---------- inspector ---------- */
+.skin-voyage .inspector { --c: var(--accent); position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; border-radius: 22px; border: 1px solid var(--line-2); background: var(--card-solid); box-shadow: var(--popover-shadow); padding: 14px 16px 18px; }
+.skin-voyage .inspector.learn { --c: var(--learn); } .skin-voyage .inspector.apply { --c: var(--apply); } .skin-voyage .inspector.side { --c: var(--side); }
+.skin-voyage .insp-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.skin-voyage .insp-cat { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 650; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-2); }
+.skin-voyage .insp-cat svg { color: var(--c); }
+.skin-voyage .insp-body { display: flex; flex-direction: column; gap: 10px; }
+.skin-voyage .insp-body .sec { margin: 12px 0 0; }
+.skin-voyage .insp-title { width: 100%; font-size: 20px; font-weight: 500; letter-spacing: -0.01em; }
+.skin-voyage .insp-body .segmented { align-self: flex-start; flex-wrap: wrap; }
+.skin-voyage .prog { display: flex; align-items: center; gap: 14px; }
+.skin-voyage .insp-pct { font-size: 34px; font-weight: 300; }
+.skin-voyage .due { display: flex; align-items: center; gap: 8px; }
+.skin-voyage .insp-body textarea { width: 100%; resize: vertical; }
+.skin-voyage .insp-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.skin-voyage input[type='range'] { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: none; border: 0; padding: 0; cursor: pointer; --p: 0%; }
+.skin-voyage input[type='range']::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--c) var(--p), var(--line-2) var(--p)); }
+.skin-voyage input[type='range']::-moz-range-track { height: 6px; border-radius: 3px; background: var(--line-2); }
+.skin-voyage input[type='range']::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--c); }
+.skin-voyage input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; background: var(--text); border: 3px solid var(--c); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); transition: transform 0.12s; }
+.skin-voyage input[type='range']::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--text); border: 3px solid var(--c); }
+.skin-voyage input[type='range']:hover::-webkit-slider-thumb { transform: scale(1.15); }
+.skin-voyage input[type='range']:focus-visible { outline-offset: 4px; }
+
+/* ---------- wealth ---------- */
+.skin-voyage .form { display: flex; flex-wrap: wrap; gap: 14px 16px; padding: 16px 18px; align-items: flex-end; }
+.skin-voyage .frow { display: flex; flex-direction: column; gap: 4px; font-size: 11px; font-weight: 650; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-2); flex: 1 1 150px; }
+.skin-voyage .frow input { font-size: 14px; letter-spacing: 0; text-transform: none; font-weight: 400; width: 100%; }
+.skin-voyage .frow.end { flex: 0 0 auto; }
+.skin-voyage .chart-panel { padding: 16px 18px 12px; }
+.skin-voyage .chart-panel .wealth-chart .grid { stroke: var(--line); }
+.skin-voyage .chart-panel .wealth-chart .tick { fill: var(--text-2); font-family: var(--mono); }
+.skin-voyage .chart-panel .wealth-chart .dot { stroke: var(--card-solid); }
+.skin-voyage .chart-panel .wealth-chart .actual { stroke-width: 2.5; }
+.skin-voyage .chart-panel .wealth-chart .area { fill: color-mix(in srgb, var(--accent) 12%, transparent); }
+.skin-voyage .chart-panel .wealth-chart .label, .skin-voyage .chart-panel .wealth-chart figcaption { font-family: var(--font); }
+.skin-voyage .tbl { padding: 4px 8px; }
+.skin-voyage .table { width: 100%; border-collapse: collapse; }
+.skin-voyage .table th { text-align: left; font-size: 10.5px; font-weight: 650; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-2); padding: 12px 12px 8px; }
+.skin-voyage .table td { padding: 8px 12px; border-top: 1px solid var(--line); }
+.skin-voyage .table tbody tr:hover { background: var(--hover); }
+.skin-voyage .table .num { text-align: right; }
+.skin-voyage .table .muted { color: var(--text-2); overflow-wrap: anywhere; }
+
+/* ---------- launch burst (<= 800ms) ---------- */
+.skin-voyage .launch { position: fixed; z-index: 60; width: 0; height: 0; pointer-events: none; --c: var(--accent); }
+.skin-voyage .launch.learn { --c: var(--learn); } .skin-voyage .launch.apply { --c: var(--apply); } .skin-voyage .launch.side { --c: var(--side); }
+.skin-voyage .launch .ring { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--c); animation: voy-ring 0.6s ease-out forwards; }
+.skin-voyage .launch b { position: absolute; left: -2px; top: -2px; width: 4px; height: 4px; border-radius: 50%; background: var(--c); animation: voy-spark 0.65s ease-out forwards; }
+.skin-voyage .launch .rocket { position: absolute; left: -10px; top: -17px; color: var(--text); animation: voy-rocket 0.75s cubic-bezier(0.5, 0, 0.9, 0.5) forwards; }
+.skin-voyage .launch .flame { fill: var(--c); }
+@keyframes voy-ring { from { transform: scale(0.4); opacity: 1; } to { transform: scale(2.6); opacity: 0; } }
+@keyframes voy-spark { from { transform: rotate(var(--a)) translateX(6px); opacity: 1; } to { transform: rotate(var(--a)) translateX(var(--d)) scale(0.3); opacity: 0; } }
+@keyframes voy-rocket { 0% { transform: translateY(0) scale(0.6); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-130px) scale(1); opacity: 0; } }
+
+@media (min-width: 1101px) {
+  .skin-voyage .hero { position: absolute; left: 0; right: 0; top: 0; z-index: 2; pointer-events: none; margin: 0; }
+  .skin-voyage .hero .start { pointer-events: auto; }
+}
+/* ---------- narrow ---------- */
+@media (max-width: 1100px) {
+  .skin-voyage .bridge nav { flex-direction: column; }
+  .skin-voyage .nav-group.decks { padding-left: 0; border-left: 0; }
+  .skin-voyage .telemetry { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skin-voyage .tel:nth-child(3) { border-left: 0; }
+  .skin-voyage .tel:nth-child(n + 3) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 860px) {
+  .skin-voyage .shell { padding: 12px 14px 84px; }
+  .skin-voyage .has-inspector .stage { grid-template-columns: minmax(0, 1fr); }
+  .skin-voyage .inspector { position: fixed; z-index: 40; left: 8px; right: 8px; bottom: 56px; top: auto; max-height: 58vh; }
+  .skin-voyage .has-inspector { padding-bottom: calc(58vh + 80px); }
+  .skin-voyage .decks-grid { grid-template-columns: 1fr; }
+  .skin-voyage .mclock { text-align: left; }
+  .skin-voyage h1 { font-size: 32px; }
+  .skin-voyage .hide-n { display: none; }
+  .skin-voyage .nav-s { display: none; }
+  .skin-voyage .nav { min-height: 44px; padding: 4px 10px; }
+  .skin-voyage .toolbar .deck-gauge { margin-left: 0; }
+  .skin-voyage .fp-cap .grow { margin-left: 0; flex-basis: 100%; }
+}
+@media (max-width: 520px) {
+  .skin-voyage .telemetry { grid-template-columns: 1fr; }
+  .skin-voyage .tel { border-left: 0 !important; border-top: 1px solid var(--line); }
+  .skin-voyage .tel:first-child { border-top: 0; }
+  .skin-voyage .note-preview { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skin-voyage .sky .stars, .skin-voyage .fp-ship .flame, .skin-voyage .fp-ship .pulse { animation: none !important; }
+}
