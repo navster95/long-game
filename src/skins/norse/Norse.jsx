@@ -169,6 +169,7 @@ function Tree({ m }) {
   const stands = REALMS[realmIndex(amount)]
   const reached = (i) => (i === 0 ? !!first : milestones[i - 1]?.reached)
   const realmDate = (i) => (i === 0 ? first?.date : milestones[i - 1]?.date)
+  const realmDateText = (i) => (realmDate(i) ? fmtDate(realmDate(i)) : '')
 
   useEffect(() => {
     if (tip == null) return
@@ -188,7 +189,7 @@ function Tree({ m }) {
   }
   const pos = (x, y) => ({ left: `${(x / VW) * 100}%`, top: `${(y / VH) * 100}%` })
   const summary = latest
-    ? `The world tree Yggdrasil. You stand in ${stands.name} with ${money(amount, false)} of ${money(MISSION.target)}. ${REALMS.map((r, i) => `${r.name}${i ? ` at ${short(r.amount)}` : ' at the roots'}: ${reached(i) ? `reached ${realmDate(i)}` : 'not yet reached'}`).join('; ')}.`
+    ? `The world tree Yggdrasil. You stand in ${stands.name} with ${money(amount, false)} of ${money(MISSION.target)}. ${REALMS.map((r, i) => `${r.name}${i ? ` at ${short(r.amount)}` : ' at the roots'}: ${reached(i) ? `reached ${realmDateText(i)}` : 'not yet reached'}`).join('; ')}.`
     : `The world tree Yggdrasil. No seed planted yet. Nine realms climb from the roots at Helheim to Asgard at the crown, which is ${money(MISSION.target)}.`
 
   const ti = tip, tp = ti != null ? NODE[ti] : null
@@ -222,7 +223,7 @@ function Tree({ m }) {
         const r = REALMS[i], ok = reached(i)
         return (
           <button key={r.key} type="button" className={`realm ${ok ? 'reached' : 'dim'} ${ti === i ? 'open' : ''}`} style={pos(x, y)}
-            aria-label={`${r.name}, ${i ? short(r.amount) : 'the roots'}: ${ok ? `reached ${realmDate(i) || ''}` : 'not yet reached'}`}
+            aria-label={`${r.name}, ${i ? short(r.amount) : 'the roots'}: ${ok ? `reached ${realmDateText(i)}` : 'not yet reached'}`}
             aria-expanded={ti === i}
             onPointerEnter={(e) => e.pointerType === 'mouse' && show(i, e)} onPointerLeave={(e) => e.pointerType === 'mouse' && setTip((t) => (t === i ? null : t))}
             onFocus={(e) => show(i, e)} onBlur={() => setTip((t) => (t === i ? null : t))}
@@ -646,7 +647,7 @@ function Hoard({ m }) {
                       <td className="num">{money(s.amount, false)}</td>
                       <td><span className="rn" aria-hidden="true">{REALMS[realmIndex(s.amount)].rune}</span> {REALMS[realmIndex(s.amount)].name}</td>
                       <td className="muted">{s.note || ''}</td>
-                      <td className="act"><button type="button" className="btn icon danger" aria-label={`Delete snapshot ${s.date}`} onClick={() => del(s)}><Ic n="trash" size={16} /></button></td>
+                      <td className="act"><button type="button" className="btn icon danger" aria-label={`Delete snapshot ${fmtDate(s.date)}`} onClick={() => del(s)}><Ic n="trash" size={16} /></button></td>
                     </tr>
                   ))}
                 </tbody>

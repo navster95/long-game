@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { MISSION, money, pct } from '../../mission.js'
+import { MISSION, money, pct, date as fmtDate } from '../../mission.js'
 import { today, short, STALE_DAYS } from '../../derive.js'
 import { popXY } from '../../popover.js'
 import WealthChart from '../../WealthChart.jsx'
@@ -8,7 +8,6 @@ import './quest.css'
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 const isOverdue = (g) => !g.done && g.due && g.due < today()
-const fmtDate = (d) => new Date(`${d}T00:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
 
 // Hand-drawn 24px icons (stroke only unless noted).
 const P = (d) => <path d={d} />
@@ -295,7 +294,7 @@ function HeroView({ m, info, xp, stats, streak, badges, snap, showTip, tip, clea
           <Ic n="skull" size={64} className="boss-skull" />
           <div>
             <p className="days"><b>{cd.days.toLocaleString()}</b> days left</p>
-            <p className="since">{cd.years} years, {cd.restDays} days until {MISSION.deadline}</p>
+            <p className="since">{cd.years} years, {cd.restDays} days until {fmtDate(MISSION.deadline)}</p>
           </div>
         </div>
         <div className="hp-l"><span>Boss HP: {money(MISSION.target)}</span><span>{pct(Math.max(0, 1 - progress))} left</span></div>
@@ -525,7 +524,7 @@ function Treasury({ m, snap }) {
               {[...m.snaps].reverse().map((s) => (
                 <tr key={s.id}>
                   <td>{fmtDate(s.date)}</td><td className="r mono">{money(s.amount, false)}</td><td className="n">{s.note}</td>
-                  <td className="r"><button className="icon-btn" aria-label={`Delete snapshot ${s.date}`} onClick={() => confirm(`Delete snapshot from ${s.date}?`) && snap.remove(s.id)}><Ic n="trash" size={16} /></button></td>
+                  <td className="r"><button className="icon-btn" aria-label={`Delete snapshot ${fmtDate(s.date)}`} onClick={() => confirm(`Delete snapshot from ${fmtDate(s.date)}?`) && snap.remove(s.id)}><Ic n="trash" size={16} /></button></td>
                 </tr>
               ))}
             </tbody>

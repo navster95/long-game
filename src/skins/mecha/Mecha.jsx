@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { MISSION, money, pct } from '../../mission.js'
+import { MISSION, money, pct, date as fmtDate } from '../../mission.js'
 import { today, short } from '../../derive.js'
 import WealthChart from '../../WealthChart.jsx'
 import { MODULES, SUBSYS, SEG, syncRate, reactor, launchDigits, tMinus, systemState } from './mecha.js'
 import './mecha.css'
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
-const fmtDate = (d) => new Date(`${d}T00:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
 
 /* ---------- icons: hand-drawn 24px strokes ---------- */
 const P = (d) => <path d={d} />
@@ -273,7 +272,7 @@ function Hangar({ m, go, ctx }) {
 
   return (
     <div className="hangar">
-      <div className="launch-bar"><Chevrons /><h1>LAUNCH WINDOW <b className="mono">{MISSION.deadline}</b> <span aria-hidden="true">·</span> <b className="mono">{tMinus(cd.days)}</b></h1><Chevrons /></div>
+      <div className="launch-bar"><Chevrons /><h1>LAUNCH WINDOW <b className="mono">{fmtDate(MISSION.deadline)}</b> <span aria-hidden="true">·</span> <b className="mono">{tMinus(cd.days)}</b></h1><Chevrons /></div>
       <div className="hero">
         <Panel className="bay" title="Launch bay" tag={`MODULES ${installed}/8`}>
           <figure className="bay-fig" aria-label={`Your mech: ${installed} of 8 modules installed`}>
@@ -290,7 +289,7 @@ function Hangar({ m, go, ctx }) {
               <SnapForm snap={ctx.snap} first />
             </Panel>
           ) : (
-            <Panel className="nw" title="Net worth" tag={`LOG ${latest.date}`}>
+            <Panel className="nw" title="Net worth" tag={`LOG ${fmtDate(latest.date)}`}>
               <div className="nw-val mono">{money(latest.amount)}</div>
               <p className="muted"><span className="mono">{money(latest.amount, false)}</span> · {pct(progress)} of {money(MISSION.target)}</p>
             </Panel>
@@ -314,7 +313,7 @@ function Hangar({ m, go, ctx }) {
 
       <Panel className="seq" title="Launch sequence" tag="T-MINUS">
         <div className="seq-row"><Digits days={cd.days} /><span className="unit">DAYS</span>
-          <p className="muted seq-y"><span className="lbl">Time to window</span><br /><b className="mono">{cd.years}y {cd.restDays}d</b> to {MISSION.deadline}</p>
+          <p className="muted seq-y"><span className="lbl">Time to window</span><br /><b className="mono">{cd.years}y {cd.restDays}d</b> to {fmtDate(MISSION.deadline)}</p>
           <p className="burn"><span className="lbl">Required burn</span><b className="mono">{rg == null ? '—' : `${pct(rg)}/yr`}</b></p>
         </div>
       </Panel>
@@ -422,7 +421,7 @@ function Diagnostics({ m, ctx }) {
 }
 
 function Fuel({ m }) {
-  const del = (s) => { if (confirm(`Delete the ${s.date} reading?`)) m.snap.remove(s.id) }
+  const del = (s) => { if (confirm(`Delete the ${fmtDate(s.date)} reading?`)) m.snap.remove(s.id) }
   return (
     <div className="fuel">
       <Panel className="diag-head" title="Fuel reserves" tag="WEALTH LOG">
@@ -439,7 +438,7 @@ function Fuel({ m }) {
               {[...m.snaps].reverse().map((s) => (
                 <tr key={s.id}>
                   <td>{fmtDate(s.date)}</td><td className="r mono">{money(s.amount, false)}</td><td className="n">{s.note}</td>
-                  <td className="x"><button type="button" className="btn ghost sm" aria-label={`Delete snapshot ${s.date}`} onClick={() => del(s)}><Ic n="trash" size={15} />Delete</button></td>
+                  <td className="x"><button type="button" className="btn ghost sm" aria-label={`Delete snapshot ${fmtDate(s.date)}`} onClick={() => del(s)}><Ic n="trash" size={15} />Delete</button></td>
                 </tr>
               ))}
             </tbody>

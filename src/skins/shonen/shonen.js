@@ -1,4 +1,5 @@
 // Pure Training Arc logic: everything is derived from existing data, nothing is stored.
+import { date as fmtDate } from '../../mission.js'
 export const STAGES = ['First Steps', 'Iron Habit', 'Rising Spark', 'Second Wind', 'Breaking Form', 'Storm Vessel', 'Unbound', 'Limit Break']
 export const DISCIPLINES = {
   learn: { name: 'Mind', plain: 'Learn', sub: 'study scrolls', glyph: 'scroll', sfx: 'SHHH' },
@@ -32,7 +33,7 @@ export function charge(progress, done) {
 export function dueInfo(g, todayIso, nowMs = Date.now()) {
   if (!g.due) return { kind: 'none', text: 'No deadline' }
   const diff = Math.round((new Date(`${g.due}T00:00`) - new Date(`${todayIso}T00:00`)) / 86_400_000)
-  const date = new Date(`${g.due}T00:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
+  const date = fmtDate(g.due)
   if (!g.done && diff < 0) return { kind: 'late', text: `OVERDUE ${-diff}d`, date }
   return { kind: 'ok', text: `Due ${date}`, date }
 }

@@ -40,6 +40,7 @@ test('score board formatting', () => {
   assert.equal(scoreDate('2026-11-20'), '20 NOV 26')
   assert.deepEqual([0, 1, 2, 3].map(rankLabel), ['1ST', '2ND', '3RD', '4TH'])
   assert.equal(scoreDigits(340000.4), '00340000')
+  assert.equal(scoreDigits(-250000), '-0250000')
   assert.deepEqual(board([{ id: 1, date: '2024-01-01', amount: 5 }, { id: 2, date: '2025-01-01', amount: 9 }]).map((s) => s.id), [2, 1])
 })
 test('secret code needs the exact sequence and restarts cleanly', () => {

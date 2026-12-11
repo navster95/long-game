@@ -114,6 +114,8 @@ The `.env.local` values below are optional. They only pre-fill the setup form (r
 | `VITE_MISSION_DEADLINE` | Dec 31, ten years from now | Deadline, `YYYY-MM-DD` |
 | `VITE_MISSION_CURRENCY` | `USD` | ISO 4217 currency code (`EUR`, `GBP`, `INR`, ...) |
 
+INR uses Indian numbering (₹1,00,00,000, ₹2.5L, ₹1.3Cr). Negative amounts (debt) always display in parentheses, like `(₹2.5L)` or `($1,234)`.
+
 Milestones and chart scales are derived from the target, so a goal of 50 thousand works as well as 5 million.
 
 <details>

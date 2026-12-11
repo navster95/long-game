@@ -51,7 +51,7 @@ export function grade(g) {
   return g.progress >= 75 ? 'B' : g.progress >= 50 ? 'C' : g.progress >= 25 ? 'D' : 'E'
 }
 export const daysLate = (due, now = new Date()) => Math.max(1, Math.floor((now - new Date(`${due}T23:59:59`)) / 86_400_000) + 1)
-export const fmtDate = (d) => new Date(`${d}T12:00:00`).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })
+export { date as fmtDate } from '../../mission.js'
 export const ZONES = {
   learn: { name: 'Scroll Study' },
   apply: { name: 'Training Yard' },

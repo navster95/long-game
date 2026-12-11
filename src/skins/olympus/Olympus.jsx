@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { MISSION, money, pct } from '../../mission.js'
+import { MISSION, money, pct, date as fmtDate } from '../../mission.js'
 import { today, short, daysSince, STALE_DAYS } from '../../derive.js'
 import { popXY } from '../../popover.js'
 import WealthChart from '../../WealthChart.jsx'
@@ -8,7 +8,6 @@ import './olympus.css'
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 const isOverdue = (g) => !g.done && g.due && g.due < today()
-const fmtDate = (d) => new Date(`${d}T00:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
 const daysLate = (g) => Math.max(1, Math.round((new Date(`${today()}T00:00`) - new Date(`${g.due}T00:00`)) / 86_400_000))
 const P = (d) => <path d={d} />
 
@@ -290,7 +289,7 @@ function Summit({ m, snap, goLabors, tick, openGoal }) {
   }
   const lit = milestones.filter((x) => x.reached).length
   const o = oracle(m.pace)
-  const summary = `Mount Olympus. ${latest ? `You stand at ${money(latest.amount, false)}, ${pct(m.progress)} of the ${money(MISSION.target)} summit, climbing a log scale.` : 'You wait at the shore with nothing logged yet.'} ${lit} of ${milestones.length} shrines are lit. ${milestones.map((x, i) => `${SHRINES[i].name} at ${short(x.amount)}: ${x.reached ? `lit ${x.date}` : 'in ruin'}`).join('; ')}. The oracle speaks: ${o.word}.`
+  const summary = `Mount Olympus. ${latest ? `You stand at ${money(latest.amount, false)}, ${pct(m.progress)} of the ${money(MISSION.target)} summit, climbing a log scale.` : 'You wait at the shore with nothing logged yet.'} ${lit} of ${milestones.length} shrines are lit. ${milestones.map((x, i) => `${SHRINES[i].name} at ${short(x.amount)}: ${x.reached ? `lit ${fmtDate(x.date)}` : 'in ruin'}`).join('; ')}. The oracle speaks: ${o.word}.`
   return (
     <div className="olp-summit">
       {!latest && (
@@ -569,7 +568,7 @@ function Treasury({ m, snap }) {
               {[...m.snaps].reverse().map((s) => (
                 <tr key={s.id}>
                   <td>{fmtDate(s.date)}</td><td className="r">{money(s.amount, false)}</td><td className="n">{s.note}</td>
-                  <td className="r"><button type="button" className="icon-btn" aria-label={`Delete snapshot ${s.date}`} onClick={() => confirm(`Strike the snapshot from ${s.date} from the ledger?`) && snap.remove(s.id)}><Ic n="trash" size={16} /></button></td>
+                  <td className="r"><button type="button" className="icon-btn" aria-label={`Delete snapshot ${fmtDate(s.date)}`} onClick={() => confirm(`Strike the snapshot from ${fmtDate(s.date)} from the ledger?`) && snap.remove(s.id)}><Ic n="trash" size={16} /></button></td>
                 </tr>
               ))}
             </tbody>

@@ -291,7 +291,7 @@ function Final({ days, years, restDays, wide }) {
     <div className={`shi-scroll${wide ? ' wide' : ''}`}>
       <div className="shi-scroll-body">
         <h2>Countdown</h2>
-        <p className="shi-exam">The Final Exam · {MISSION.deadline} · {num(days)} days</p>
+        <p className="shi-exam">The Final Exam · {fmtDate(MISSION.deadline)} · {num(days)} days</p>
         <p>{years} years and {restDays} days to reach {money(MISSION.target)}.</p>
       </div>
     </div>
@@ -461,7 +461,7 @@ function Treasury({ m }) {
                 {[...m.snaps].reverse().map((s) => (
                   <tr key={s.id}>
                     <td>{fmtDate(s.date)}</td><td className="num">{money(s.amount, false)}</td><td>{s.note}</td>
-                    <td><button type="button" className="shi-icon" aria-label={`Delete snapshot ${s.date}`} onClick={() => del(s)}><Ic n="trash" /></button></td>
+                    <td><button type="button" className="shi-icon" aria-label={`Delete snapshot ${fmtDate(s.date)}`} onClick={() => del(s)}><Ic n="trash" /></button></td>
                   </tr>
                 ))}
               </tbody>

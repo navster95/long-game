@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { MISSION, money, pct } from '../../mission.js'
+import { MISSION, money, pct, date as fmtDate } from '../../mission.js'
 import { today, short, STALE_DAYS } from '../../derive.js'
 import { popXY } from '../../popover.js'
 import WealthChart from '../../WealthChart.jsx'
@@ -8,7 +8,6 @@ import './heist.css'
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 const isOverdue = (g) => !g.done && g.due && g.due < today()
-const fmtDate = (d) => new Date(`${d}T00:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
 const daysLate = (g) => Math.max(1, Math.round((new Date(`${today()}T00:00`) - new Date(`${g.due}T00:00`)) / 86_400_000))
 
 // Hand-drawn 24px stroke icons.
@@ -111,7 +110,7 @@ function Vault({ m, onDial }) {
 
   const reached = milestones.filter((x) => x.reached).length
   const h = heat(pace)
-  const summary = `Vault door. ${latest ? `${money(latest.amount, false)} secured, ${pct(progress)} of the ${money(MISSION.target)} target.` : 'Nothing secured yet.'} ${reached} of ${milestones.length} tumblers engaged. ${milestones.map((x) => `${short(x.amount)} ${x.reached ? `engaged ${x.date}` : 'locked'}`).join('; ')}. Heat: ${h.label}${pace.diff != null ? `, ${short(Math.abs(pace.diff))} ${pace.diff >= 0 ? 'ahead of' : 'behind'} the required pace` : ''}. Door is ${open ? 'open' : 'locked'}.`
+  const summary = `Vault door. ${latest ? `${money(latest.amount, false)} secured, ${pct(progress)} of the ${money(MISSION.target)} target.` : 'Nothing secured yet.'} ${reached} of ${milestones.length} tumblers engaged. ${milestones.map((x) => `${short(x.amount)} ${x.reached ? `engaged ${fmtDate(x.date)}` : 'locked'}`).join('; ')}. Heat: ${h.label}${pace.diff != null ? `, ${short(Math.abs(pace.diff))} ${pace.diff >= 0 ? 'ahead of' : 'behind'} the required pace` : ''}. Door is ${open ? 'open' : 'locked'}.`
   const showTip = (x, i) => setTip({ ...x, i })
   const tp = tip && tumblerPos(tip.i)
 
@@ -244,7 +243,7 @@ function VaultView({ m, snap, goPlan, tick, openGoal, onDial }) {
       </div>
       <div className="side">
         <Plate title="The job" fig="FIG. 2">
-          <p className="job-l"><b>{MISSION.deadline}</b> <span aria-hidden="true">·</span> <span className="tminus">T-minus {cd.days.toLocaleString()} days</span></p>
+          <p className="job-l"><b>{fmtDate(MISSION.deadline)}</b> <span aria-hidden="true">·</span> <span className="tminus">T-minus {cd.days.toLocaleString()} days</span></p>
           <Clock days={cd.days} />
           <p className="muted">{cd.years} years and {cd.restDays} days until the vault must be full.</p>
         </Plate>
@@ -538,7 +537,7 @@ function Loot({ m, snap }) {
               {[...m.snaps].reverse().map((s) => (
                 <tr key={s.id}>
                   <td>{fmtDate(s.date)}</td><td className="r mono">{money(s.amount, false)}</td><td className="n">{s.note}</td>
-                  <td className="r"><button type="button" className="icon-btn" aria-label={`Delete snapshot ${s.date}`} onClick={() => confirm(`Shred the snapshot from ${s.date}?`) && snap.remove(s.id)}><Ic n="trash" size={16} /></button></td>
+                  <td className="r"><button type="button" className="icon-btn" aria-label={`Delete snapshot ${fmtDate(s.date)}`} onClick={() => confirm(`Shred the snapshot from ${fmtDate(s.date)}?`) && snap.remove(s.id)}><Ic n="trash" size={16} /></button></td>
                 </tr>
               ))}
             </tbody>

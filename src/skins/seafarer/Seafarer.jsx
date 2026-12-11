@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { MISSION, money, pct } from '../../mission.js'
+import { MISSION, money, pct, date as fmtDate } from '../../mission.js'
 import { today, short, STALE_DAYS } from '../../derive.js'
 import { popXY } from '../../popover.js'
 import WealthChart from '../../WealthChart.jsx'
@@ -8,7 +8,6 @@ import './seafarer.css'
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 const isOverdue = (g) => !g.done && g.due && g.due < today()
-const fmtDate = (d) => new Date(`${d}T00:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
 const daysLate = (g) => Math.max(1, Math.round((new Date(`${today()}T00:00`) - new Date(`${g.due}T00:00`)) / 86_400_000))
 
 // Hand-drawn 24px stroke icons (decorative: always aria-hidden, words sit next to them).
@@ -143,7 +142,7 @@ function Chart({ m, onSet }) {
     return () => { removeEventListener('scroll', off, true); removeEventListener('keydown', key); removeEventListener('pointerdown', away) }
   }, [tip])
   const reachedN = milestones.filter((x) => x.reached).length
-  const summary = `Treasure chart. ${latest ? `${money(amount, false)} in the chest, ${pct(progress)} of the ${money(MISSION.target)} treasure.` : 'The chest is empty; the ship is still in harbour.'} ${reachedN} of ${milestones.length} islands reached. ${milestones.map((x, i) => `${ISLANDS[i].name} ${short(x.amount)}: ${x.reached ? `reached ${x.date}` : 'not yet'}`).join('; ')}. Winds ${w.label}. Landfall ${MISSION.deadline}, ${cd.days.toLocaleString()} days at sea.`
+  const summary = `Treasure chart. ${latest ? `${money(amount, false)} in the chest, ${pct(progress)} of the ${money(MISSION.target)} treasure.` : 'The chest is empty; the ship is still in harbour.'} ${reachedN} of ${milestones.length} islands reached. ${milestones.map((x, i) => `${ISLANDS[i].name} ${short(x.amount)}: ${x.reached ? `reached ${fmtDate(x.date)}` : 'not yet'}`).join('; ')}. Winds ${w.label}. Landfall ${fmtDate(MISSION.deadline)}, ${cd.days.toLocaleString()} days at sea.`
   const t = tip != null ? ISLANDS[tip] : null
   const tm = tip != null ? milestones[tip] : null
   return (
@@ -267,7 +266,7 @@ function ChartView({ m, snap, goLogs, tick, openGoal }) {
       )}
       <div className="trio">
         <Panel title="Ship's log" icon="book" className="logbook">
-          <p className="landfall">Landfall <b>{MISSION.deadline}</b> <span aria-hidden="true">·</span> <span className="days">{cd.days.toLocaleString()} days at sea</span></p>
+          <p className="landfall">Landfall <b>{fmtDate(MISSION.deadline)}</b> <span aria-hidden="true">·</span> <span className="days">{cd.days.toLocaleString()} days at sea</span></p>
           <p className="muted">{cd.years} years and {cd.restDays} days of sailing left until the treasure island.</p>
         </Panel>
         <Panel title="Winds" icon={w.glyph} className={`winds w-${w.key}`}>
@@ -494,7 +493,7 @@ function Chest({ m, snap }) {
               {[...m.snaps].reverse().map((s) => (
                 <tr key={s.id}>
                   <td>{fmtDate(s.date)}</td><td className="r">{money(s.amount, false)}</td><td className="n">{s.note}</td>
-                  <td className="r"><button type="button" className="icon-btn" aria-label={`Delete snapshot ${s.date}`} onClick={() => confirm(`Throw the snapshot from ${s.date} overboard?`) && snap.remove(s.id)}><Ic n="trash" size={16} /></button></td>
+                  <td className="r"><button type="button" className="icon-btn" aria-label={`Delete snapshot ${fmtDate(s.date)}`} onClick={() => confirm(`Throw the snapshot from ${fmtDate(s.date)} overboard?`) && snap.remove(s.id)}><Ic n="trash" size={16} /></button></td>
                 </tr>
               ))}
             </tbody>

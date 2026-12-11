@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { MISSION, money, pct } from '../../mission.js'
+import { MISSION, money, pct, date as fmtDate } from '../../mission.js'
 import { today, short, STALE_DAYS } from '../../derive.js'
 import { popXY } from '../../popover.js'
 import WealthChart from '../../WealthChart.jsx'
@@ -7,7 +7,6 @@ import { STAGES, DISCIPLINES, stageOf, stageName, momentum, charge, dueInfo, spi
 import './shonen.css'
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
-const fmtDate = (d) => new Date(`${d}T00:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
 const KEYS = ['learn', 'apply', 'side']
 
 const P = (d) => <path d={d} />
@@ -370,7 +369,7 @@ function Recap({ m, onWin }) {
 
 function Readings({ m }) {
   const rows = [...m.snaps].reverse()
-  const del = (s) => { if (confirm(`Delete the reading from ${s.date} (${money(s.amount, false)})?`)) m.snap.remove(s.id) }
+  const del = (s) => { if (confirm(`Delete the reading from ${fmtDate(s.date)} (${money(s.amount, false)})?`)) m.snap.remove(s.id) }
   return (
     <div className="page">
       <Panel shape={0} className="span12 dojo-head">
@@ -396,7 +395,7 @@ function Readings({ m }) {
                 {rows.map((s) => (
                   <tr key={s.id}>
                     <td>{fmtDate(s.date)}</td><td className="num">{money(s.amount, false)}</td><td>{s.note || <span className="dim">·</span>}</td>
-                    <td><button type="button" className="btn sm danger" aria-label={`Delete reading ${s.date}`} onClick={() => del(s)}><Icon n="trash" size={14} /> Delete</button></td>
+                    <td><button type="button" className="btn sm danger" aria-label={`Delete reading ${fmtDate(s.date)}`} onClick={() => del(s)}><Icon n="trash" size={14} /> Delete</button></td>
                   </tr>
                 ))}
               </tbody>

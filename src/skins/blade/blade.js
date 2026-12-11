@@ -63,5 +63,5 @@ export function samplePath(from, to, step = 0.1) {
 }
 
 export const daysLate = (due) => Math.max(1, Math.floor((new Date(`${today()}T00:00:00Z`) - new Date(`${due}T00:00:00Z`)) / 86_400_000))
-export const fmtDate = (iso) => new Date(`${iso.slice(0, 10)}T12:00:00`).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })
+export { date as fmtDate } from '../../mission.js'
 export const isOverdue = (g) => !g.done && !!g.due && g.due < today()

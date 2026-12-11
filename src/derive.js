@@ -14,7 +14,7 @@ export const FLOOR = MISSION.target / 10_000
 
 export const today = () => new Date().toISOString().slice(0, 10)
 export const daysSince = (iso) => (Date.now() - new Date(iso)) / 86_400_000
-export const short = (v) => new Intl.NumberFormat(undefined, { style: 'currency', currency: MISSION.currency, notation: 'compact', maximumSignificantDigits: 3 }).format(v)
+export { short } from './mission.js'
 
 export function deriveMission(goals, snaps, now = new Date()) {
   const positive = snaps.filter((s) => s.amount > 0)

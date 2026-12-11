@@ -23,13 +23,15 @@ const currency = pick('VITE_MISSION_CURRENCY', validCurrency, 'USD', (v) => Stri
 
 export const MISSION_DEFAULTS = { name, target, deadline, currency }
 
-const symbolOf = (c) => new Intl.NumberFormat(undefined, { style: 'currency', currency: c, currencyDisplay: 'narrowSymbol' }).formatToParts(0).find((p) => p.type === 'currency').value
+// The one place a currency picks its number locale: INR groups in lakh and crore.
+export const localeOf = (c) => (c === 'INR' ? 'en-IN' : undefined)
+const symbolOf = (c) => new Intl.NumberFormat(localeOf(c), { style: 'currency', currency: c, currencyDisplay: 'narrowSymbol' }).formatToParts(0).find((p) => p.type === 'currency').value
 
-export const MISSION = { name, target, currency, symbol: symbolOf(currency), deadline, year: +deadline.slice(0, 4) }
+export const MISSION = { name, target, currency, locale: localeOf(currency), symbol: symbolOf(currency), deadline, year: +deadline.slice(0, 4) }
 
 // Mutates MISSION in place so every importer sees the saved values. Call before importing modules that read it at load.
 export function applyMission(s) {
-  Object.assign(MISSION, { name: s.name, target: s.target, currency: s.currency, symbol: symbolOf(s.currency), deadline: s.deadline, year: +s.deadline.slice(0, 4) })
+  Object.assign(MISSION, { name: s.name, target: s.target, currency: s.currency, locale: localeOf(s.currency), symbol: symbolOf(s.currency), deadline: s.deadline, year: +s.deadline.slice(0, 4) })
 }
 
 // Shared by the setup form and the API. Returns normalized `value` and a field -> message map.
@@ -71,12 +73,21 @@ export function paceAt(date, start, target = MISSION.target, deadline = MISSION.
   return start.amount * (target / start.amount) ** share
 }
 
-export const money = (v, compact = true, currency = MISSION.currency) =>
-  new Intl.NumberFormat(undefined, {
-    style: 'currency',
-    currency,
-    notation: compact ? 'compact' : 'standard',
-    maximumFractionDigits: compact ? 2 : 0,
-  }).format(v)
+// Negatives always show in parentheses, compact or full: (₹2.5L), ($1,234). opts: { currency } overrides MISSION, e.g. for the setup preview.
+const render = (v, opts, digits) => {
+  const currency = opts.currency ?? MISSION.currency
+  const locale = opts.currency ? localeOf(opts.currency) : MISSION.locale
+  const fmt = (x) => new Intl.NumberFormat(locale, { style: 'currency', currency, ...digits }).format(x)
+  return v < 0 ? `(${fmt(-v)})` : fmt(v)
+}
+
+export const money = (v, compact = true, opts = {}) =>
+  render(v, opts, compact ? { notation: 'compact', maximumFractionDigits: 2 } : { notation: 'standard', maximumFractionDigits: 0 })
+
+export const short = (v, opts = {}) => render(v, opts, { notation: 'compact', maximumSignificantDigits: 3 })
+
+// The one date format: "31 Dec 2036". Plain YYYY-MM-DD is read as UTC midnight so it never shifts a day. opts: Intl options (or { locale }), e.g. { year: undefined } for "31 Dec".
+export const date = (v, { locale = MISSION.locale, ...opts } = {}) =>
+  new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC', ...opts }).format(v instanceof Date ? v : new Date(/^\d{4}-\d{2}-\d{2}$/.test(v) ? `${v}T00:00:00Z` : v))
 
 export const pct = (v) => `${(v * 100).toFixed(1)}%`

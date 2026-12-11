@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { MISSION, money, pct } from '../../mission.js'
+import { MISSION, money, pct, date as fmtDate } from '../../mission.js'
 import { today, short, STALE_DAYS, daysSince } from '../../derive.js'
 import { popXY } from '../../popover.js'
 import WealthChart from '../../WealthChart.jsx'
@@ -7,7 +7,6 @@ import { Specimen, Ring, pe, HEADS } from './Flowers.jsx'
 import { BEDS, FLOWERS, stageOf, STAGE_WORD, seasonOf, flowerStates, colPos, vinePoints, vineY, daysLate, growthSince } from './garden.js'
 import './garden.css'
 
-const fmtDate = (d) => new Date(`${d}T00:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
 const isOverdue = (g) => !g.done && g.due && g.due < today()
 const reducedNow = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
 function useMq(q) {
@@ -89,7 +88,7 @@ function Plate({ m, onCan }) {
   })
   const label = (f, i) => {
     const st = states[i], ms = milestones[i]
-    const word = st === 'bloom' ? `In bloom, reached ${ms.date}` : st === 'bud' ? 'Next to bloom (a bud)' : st === 'sprout' ? 'A sprout, not yet in bud' : 'A seed, waiting'
+    const word = st === 'bloom' ? `In bloom, reached ${fmtDate(ms.date)}` : st === 'bud' ? 'Next to bloom (a bud)' : st === 'sprout' ? 'A sprout, not yet in bud' : 'A seed, waiting'
     return `${f.name}, ${short(f.amount)}: ${word}`
   }
   const summary = `Botanical plate of eight flowers, one per milestone. ${FLOWERS.map(label).join('. ')}. ${latest ? `The vine on the trellis has climbed to ${money(latest.amount, false)} on a log scale.` : 'No snapshot yet, so no vine has started to climb.'}`
@@ -214,7 +213,7 @@ function Dashboard({ m, go, onCan }) {
         </div>
         <aside className="grd-packet" aria-label="Seed packet: the deadline">
           <span className="grd-cap">Seed packet · No. {MISSION.year}</span>
-          <p className="grd-packet-l">Full bloom · <time dateTime={MISSION.deadline}>{MISSION.deadline}</time><span className="grd-dot"> · </span><b>{countdown.days.toLocaleString()} days</b></p>
+          <p className="grd-packet-l">Full bloom · <time dateTime={MISSION.deadline}>{fmtDate(MISSION.deadline)}</time><span className="grd-dot"> · </span><b>{countdown.days.toLocaleString()} days</b></p>
           <p className="grd-packet-s">{countdown.years} years and {countdown.restDays} days in the sun</p>
         </aside>
       </section>
@@ -376,7 +375,7 @@ function Harvest({ m }) {
   const ok = amount !== '' && Number.isFinite(+amount) && +amount >= 0 && date
   const submit = (e) => { e.preventDefault(); if (ok) m.snap.add({ date, amount: +amount, ...(note.trim() ? { note: note.trim() } : {}) }).then(() => { setAmount(''); setNote('') }) }
   const rows = m.snaps.map((s, i) => ({ ...s, no: i + 1, growth: i ? growthSince(m.snaps[i - 1].amount, s.amount) : null })).reverse()
-  const del = (s) => { if (confirm(`Remove the ${s.date} entry from the ledger?`)) m.snap.remove(s.id) }
+  const del = (s) => { if (confirm(`Remove the ${fmtDate(s.date)} entry from the ledger?`)) m.snap.remove(s.id) }
   return (
     <>
       <header className="grd-bedhead"><p className="grd-eyebrow">Wealth · the seed catalogue</p><h1>The Harvest</h1><p className="grd-sub"><i>Each snapshot is a basket carried in from the garden.</i></p></header>
@@ -399,7 +398,7 @@ function Harvest({ m }) {
                 <td data-l="Net worth" className="r amt">{money(s.amount, false)}</td>
                 <td data-l="Since last" className="r">{s.growth == null ? '·' : `${s.growth >= 0 ? '+' : '−'}${Math.abs(s.growth * 100).toFixed(1)}%`}</td>
                 <td data-l="Note" className="note">{s.note || ''}</td>
-                <td className="x"><button type="button" className="grd-ibtn" aria-label={`Delete snapshot ${s.date}`} onClick={() => del(s)}><Ic n="trash" /></button></td>
+                <td className="x"><button type="button" className="grd-ibtn" aria-label={`Delete snapshot ${fmtDate(s.date)}`} onClick={() => del(s)}><Ic n="trash" /></button></td>
               </tr>
             ))}
           </tbody>

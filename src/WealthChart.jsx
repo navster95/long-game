@@ -1,10 +1,9 @@
 import { useState } from 'react'
-import { MISSION, paceAt, money } from './mission.js'
+import { MISSION, paceAt, money, date as fmtDate } from './mission.js'
 import { popXY } from './popover.js'
 import './WealthChart.css'
 
 const W = 760, H = 280, M = { l: 60, r: 110, t: 18, b: 30 }
-const fmtDate = (d) => new Date(d).toLocaleDateString(undefined, { year: 'numeric', month: 'short' })
 
 // Log scale: compounding growth toward the target reads as a straight-ish line instead of a hockey stick.
 export default function WealthChart({ snaps }) {
@@ -44,7 +43,7 @@ export default function WealthChart({ snaps }) {
         <span><i className="swatch actual" /> Net worth</span>
         <span><i className="swatch pace" /> Required pace</span>
       </div>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Net worth trajectory: latest ${money(last.amount)} on ${last.date}, target ${money(MISSION.target)} by ${MISSION.deadline}. Full data in the snapshot table.`}
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Net worth trajectory: latest ${money(last.amount)} on ${fmtDate(last.date)}, target ${money(MISSION.target)} by ${fmtDate(MISSION.deadline)}. Full data in the snapshot table.`}
         onPointerMove={onMove} onPointerDown={onMove} onPointerLeave={() => setHover(null)}>
         {ticks.map((t) => (
           <g key={t}>
@@ -66,7 +65,7 @@ export default function WealthChart({ snaps }) {
       </svg>
       {hover && (
         <div className="tooltip" style={{ left: `${(x(hover.date) / W) * 100}%`, top: `${(y(hover.amount) / H) * 100}%`, ...popXY(x(hover.date) / W, y(hover.amount) / H) }}>
-          <b>{fmtDate(hover.date)}</b>
+          <b>{fmtDate(hover.date, { day: undefined })}</b>
           <div>Net worth <span>{money(hover.amount, false)}</span></div>
           <div>Required pace <span>{money(paceAt(hover.date, start), false)}</span></div>
           {hover.note && <em>{hover.note}</em>}

@@ -216,11 +216,11 @@ function DuelScroll({ countdown }) {
   return (
     <section className="duel" aria-labelledby="duel-h">
       <h2 id="duel-h" className="sr">The Duel</h2>
-      <div className="scroll" role="group" aria-label={`The Duel, ${MISSION.deadline}, ${days} days of training`}>
+      <div className="scroll" role="group" aria-label={`The Duel, ${fmtDate(MISSION.deadline)}, ${days} days of training`}>
         <i className="rod top" aria-hidden="true" /><i className="rod bot" aria-hidden="true" />
         <div className="scroll-in" aria-hidden="true">
           <span className="v v-title">The Duel</span>
-          <span className="v v-date">{MISSION.deadline}</span>
+          <span className="v v-date">{fmtDate(MISSION.deadline)}</span>
           <span className="v v-days"><b>{days}</b> days of training</span>
           <span className="v-seal">決</span>
         </div>
@@ -547,7 +547,7 @@ function Forge({ m }) {
                     <td className="num">{money(s.amount, false)}</td>
                     <td>{rankName(s.amount)}</td>
                     <td className="muted">{s.note || ''}</td>
-                    <td className="act"><button type="button" className="btn icon danger" aria-label={`Delete snapshot ${s.date}`} onClick={() => del(s)}><Ic n="trash" size={16} /></button></td>
+                    <td className="act"><button type="button" className="btn icon danger" aria-label={`Delete snapshot ${fmtDate(s.date)}`} onClick={() => del(s)}><Ic n="trash" size={16} /></button></td>
                   </tr>
                 ))}
               </tbody>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { MISSION, money, pct } from '../../mission.js'
+import { MISSION, money, pct, date as fmtDate } from '../../mission.js'
 import { today, short, STALE_DAYS, FLOOR } from '../../derive.js'
 import WealthChart from '../../WealthChart.jsx'
 import { HERO, BOSS, STAGE_ICONS } from './sprites.js'
@@ -8,7 +8,6 @@ import './fighter.css'
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 const isOverdue = (g) => !g.done && g.due && g.due < today()
-const fmtDate = (d) => new Date(`${d}T00:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
 const daysLate = (g) => Math.max(1, Math.round((new Date(`${today()}T00:00`) - new Date(`${g.due}T00:00`)) / 86_400_000))
 
 const P = (d) => <path d={d} />
@@ -229,7 +228,7 @@ function FightView({ m, snap, tick, openGoal, goMoves }) {
           <Panel title="Super meter" tag={<span className="tag" aria-hidden="true">PACE</span>}><SuperMeter pace={m.pace} /></Panel>
           <Panel title="Power needed" tag={<span className="tag" aria-hidden="true">RATE</span>}>
             <p className="big">{growth != null ? <>{pct(growth)}<small>/yr</small></> : <>N/A</>}</p>
-            <p className="muted">{growth != null ? `Growth needed every year to flatten the titan by ${MISSION.deadline}.` : 'Needs a first snapshot to work out the required growth.'}</p>
+            <p className="muted">{growth != null ? `Growth needed every year to flatten the titan by ${fmtDate(MISSION.deadline)}.` : 'Needs a first snapshot to work out the required growth.'}</p>
           </Panel>
           <Panel title="Next moves" tag={<span className="tag" aria-hidden="true">QUEUE</span>}>
             {m.upNext.length === 0 ? <p className="empty">No open moves. Add one in MOVES.</p> : <ul className="mini">{m.upNext.map((g) => <Mini key={g.id} g={g} tick={tick} openGoal={openGoal} />)}</ul>}
@@ -453,10 +452,10 @@ function Scores({ m, snap }) {
               {rows.map((s, i) => (
                 <tr key={s.id} className={i === 0 ? 'top' : ''}>
                   <td className="rk">{rankLabel(i)}</td>
-                  <td className="ini">{scoreDate(s.date)}<span className="sr"> ({s.date})</span></td>
+                  <td className="ini">{scoreDate(s.date)}<span className="sr"> ({fmtDate(s.date)})</span></td>
                   <td className="r sc"><span aria-hidden="true">{scoreDigits(s.amount)}</span><span className="sr">{money(s.amount, false)}</span></td>
                   <td className="n">{s.note}</td>
-                  <td className="r"><button type="button" className="icon-btn" aria-label={`Delete score ${s.date}`} onClick={() => confirm(`Delete the score from ${s.date}?`) && snap.remove(s.id)}><Ic n="trash" size={16} /></button></td>
+                  <td className="r"><button type="button" className="icon-btn" aria-label={`Delete score ${fmtDate(s.date)}`} onClick={() => confirm(`Delete the score from ${fmtDate(s.date)}?`) && snap.remove(s.id)}><Ic n="trash" size={16} /></button></td>
                 </tr>
               ))}
             </tbody>

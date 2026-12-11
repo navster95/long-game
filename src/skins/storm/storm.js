@@ -50,7 +50,7 @@ export function rival(pace) {
 }
 
 export const daysLate = (due, now = new Date()) => Math.max(1, Math.floor((now - new Date(`${due}T23:59:59`)) / 86_400_000) + 1)
-export const fmtDate = (d) => new Date(`${d.slice(0, 10)}T12:00:00`).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })
+export { date as fmtDate } from '../../mission.js'
 
 // Deterministic scatter vectors for the crow flock (dx, dy in px, rotation-free so it stays transform-only).
 export function crowVectors(n = 9) {

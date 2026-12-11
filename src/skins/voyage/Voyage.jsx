@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { MISSION, requiredGrowth, money, pct } from '../../mission.js'
+import { MISSION, requiredGrowth, money, pct, date as fmtDate } from '../../mission.js'
 import { today, short, STALE_DAYS, MILESTONE_AMOUNTS } from '../../derive.js'
 import { popXY } from '../../popover.js'
 import WealthChart from '../../WealthChart.jsx'
@@ -198,7 +198,7 @@ function Dashboard({ m, go, goal, sel, onSelect }) {
   const { snap, latest, countdown: cd, upNext, pace, requiredGrowth: growth, totals } = m
   const [start, setStart] = useState('')
   const shown = useCountUp(latest?.amount || 0)
-  const dateLabel = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })
+  const dateLabel = fmtDate(new Date(), { weekday: 'long', month: 'long', year: undefined, timeZone: undefined })
   const submit = (e) => {
     e.preventDefault()
     const n = Number(start)
@@ -219,7 +219,7 @@ function Dashboard({ m, go, goal, sel, onSelect }) {
           {latest ? (
             <>
               <div className="big">{money(shown, false)}</div>
-              <div className="of"><b>{pct(Math.max(0, latest.amount) / MISSION.target)}</b> of {money(MISSION.target, false)} · logged {latest.date}</div>
+              <div className="of"><b>{pct(Math.max(0, latest.amount) / MISSION.target)}</b> of {money(MISSION.target, false)} · logged {fmtDate(latest.date)}</div>
             </>
           ) : (
             <>
@@ -245,7 +245,7 @@ function Dashboard({ m, go, goal, sel, onSelect }) {
 
       <section className="telemetry" aria-label="Telemetry">
         <div className={`tel ${pace.status}`}><span className="k">Pace</span><b>{paceWord}</b><span className="n">{paceNote}</span></div>
-        <div className="tel"><span className="k">Required growth</span><b className="mono">{growth != null ? `${pct(growth)} / yr` : '—'}</b><span className="n">to arrive on {MISSION.deadline}</span></div>
+        <div className="tel"><span className="k">Required growth</span><b className="mono">{growth != null ? `${pct(growth)} / yr` : '—'}</b><span className="n">to arrive on {fmtDate(MISSION.deadline)}</span></div>
         <div className="tel"><span className="k">Course flown</span><b className="mono">{latest ? `${Math.round(sShip * 100)}%` : '—'}</b><span className="n">of the log-scale route</span></div>
         <div className="tel"><span className="k">Objectives</span><b className="mono">{totals.done}<i> / {totals.goals}</i></b><span className="n">{totals.open} still open</span></div>
       </section>
@@ -330,11 +330,11 @@ function FlightPath({ m }) {
     ...ms.map((x) => ({
       id: `m${x.amount}`, p: x.p, size: Math.max(28, x.r * 2 + 10),
       title: x.last ? `${money(x.amount)} · Arrival` : money(x.amount),
-      lines: x.reached ? [`Reached ${x.date}`] : [x.last ? `Due ${MISSION.deadline}` : 'Not yet reached', hasData ? `${(x.amount / latest.amount).toFixed(x.amount / latest.amount < 10 ? 1 : 0)}× current net worth` : 'Log a snapshot to measure the distance'],
-      label: `${money(x.amount)} ${x.last ? 'arrival' : 'station'}: ${x.reached ? `reached ${x.date}` : 'not yet reached'}`,
+      lines: x.reached ? [`Reached ${fmtDate(x.date)}`] : [x.last ? `Due ${fmtDate(MISSION.deadline)}` : 'Not yet reached', hasData ? `${(x.amount / latest.amount).toFixed(x.amount / latest.amount < 10 ? 1 : 0)}× current net worth` : 'Log a snapshot to measure the distance'],
+      label: `${money(x.amount)} ${x.last ? 'arrival' : 'station'}: ${x.reached ? `reached ${fmtDate(x.date)}` : 'not yet reached'}`,
     })),
     ...(ghost ? [{ id: 'ghost', p: pt(ghost.s), size: 30, title: 'Required pace today', lines: [money(ghost.v, false), `${pace.diff >= 0 ? '▲' : '▼'} you are ${short(Math.abs(pace.diff))} ${pace.diff >= 0 ? 'ahead' : 'behind'}`], label: `Required pace today: ${money(ghost.v)}` }] : []),
-    ...(hasData ? [{ id: 'ship', p: ship, size: 36, title: 'Your ship', lines: [money(latest.amount, false), `Logged ${latest.date}`, `${Math.round(sShip * 100)}% of the course flown`], label: `Your ship at ${money(latest.amount)}, ${Math.round(sShip * 100)} percent of the course flown` }] : []),
+    ...(hasData ? [{ id: 'ship', p: ship, size: 36, title: 'Your ship', lines: [money(latest.amount, false), `Logged ${fmtDate(latest.date)}`, `${Math.round(sShip * 100)}% of the course flown`], label: `Your ship at ${money(latest.amount)}, ${Math.round(sShip * 100)} percent of the course flown` }] : []),
   ]
   const shownId = hov ?? pin
   const sh = hots.find((h) => h.id === shownId)
@@ -371,7 +371,7 @@ function FlightPath({ m }) {
                 {x.last && <ellipse className="ring" cx={x.p.x} cy={x.p.y} rx={x.r * 1.9} ry={x.r * 0.55} transform={`rotate(-24 ${x.p.x} ${x.p.y})`} />}
                 <circle className="body" cx={x.p.x} cy={x.p.y} r={x.r} />
                 <text className="lbl" x={l.x} y={l.y} textAnchor="middle">{x.last ? (narrow ? short(MISSION.target) : `Arrival · ${short(MISSION.target)}`) : short(x.amount)}</text>
-                {!narrow && <text className="sub" x={l.x} y={l.y + 12} textAnchor="middle">{x.reached ? x.date : x.last ? MISSION.deadline : ''}</text>}
+                {!narrow && <text className="sub" x={l.x} y={l.y + 12} textAnchor="middle">{x.reached ? fmtDate(x.date) : x.last ? fmtDate(MISSION.deadline) : ''}</text>}
               </g>
             )
           })}
@@ -411,7 +411,7 @@ function FlightPath({ m }) {
       </figcaption>
       <div className="sr">
         <p>{alt} {pace.status === 'ahead' || pace.status === 'behind' ? `You are ${short(Math.abs(pace.diff))} ${pace.status === 'ahead' ? 'ahead of' : 'behind'} the required pace.` : ''}</p>
-        <ul>{ms.map((x) => <li key={x.amount}>{money(x.amount)}: {x.reached ? `reached ${x.date}` : 'not yet reached'}</li>)}</ul>
+        <ul>{ms.map((x) => <li key={x.amount}>{money(x.amount)}: {x.reached ? `reached ${fmtDate(x.date)}` : 'not yet reached'}</li>)}</ul>
       </div>
     </figure>
   )
@@ -436,7 +436,7 @@ function Row({ g, goal, sel, onSelect, showCat }) {
           <span className="row-meta">
             <span className="code">{c.code}-{String(g.id).padStart(2, '0')}</span>
             {showCat && <span className="chip"><Icon d={c.icon} size={12} />{c.label}</span>}
-            {g.due && <span className={overdue ? 'overdue' : ''}>{overdue ? '⚠ Overdue · ' : 'Due '}{g.due}</span>}
+            {g.due && <span className={overdue ? 'overdue' : ''}>{overdue ? '⚠ Overdue · ' : 'Due '}{fmtDate(g.due)}</span>}
             {g.notes && <span className="note-preview">{g.notes}</span>}
           </span>
         </span>
@@ -587,11 +587,11 @@ function Wealth({ snaps, snap }) {
                 const g = requiredGrowth(s.amount, s.date)
                 return (
                   <tr key={s.id}>
-                    <td className="mono">{s.date}</td>
+                    <td className="mono">{fmtDate(s.date)}</td>
                     <td className="num mono">{money(s.amount, false)}</td>
                     <td className="num mono hide-n">{g != null ? pct(g) : '—'}</td>
                     <td className="muted hide-n">{s.note}</td>
-                    <td><button className="icon-btn danger" aria-label={`Delete snapshot ${s.date}`} onClick={() => confirm(`Delete snapshot from ${s.date}?`) && snap.remove(s.id)}>
+                    <td><button className="icon-btn danger" aria-label={`Delete snapshot ${fmtDate(s.date)}`} onClick={() => confirm(`Delete snapshot from ${fmtDate(s.date)}?`) && snap.remove(s.id)}>
                       <Icon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" size={15} /></button></td>
                   </tr>
                 )

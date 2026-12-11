@@ -38,7 +38,7 @@ const MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT
 // "2026-11-20" -> "20 NOV 26", like the three letters you tap in on a score board.
 export const scoreDate = (iso) => `${iso.slice(8, 10)} ${MON[+iso.slice(5, 7) - 1]} ${iso.slice(2, 4)}`
 export const rankLabel = (i) => (i === 0 ? '1ST' : i === 1 ? '2ND' : i === 2 ? '3RD' : `${i + 1}TH`)
-export const scoreDigits = (amount) => String(Math.round(amount)).padStart(8, '0')
+export const scoreDigits = (amount) => (amount < 0 ? '-' + String(Math.round(-amount)).padStart(7, '0') : String(Math.round(amount)).padStart(8, '0'))
 // Highest score first; ties go to the newer entry.
 export const board = (snaps) => [...snaps].sort((a, b) => b.amount - a.amount || b.date.localeCompare(a.date) || b.id - a.id)
 

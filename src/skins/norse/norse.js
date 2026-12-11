@@ -58,7 +58,7 @@ const FUTHARK = [...'ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖ�
 export const runesFor = (id) => Array.from({ length: 5 }, (_, i) => FUTHARK[(Math.abs(Math.trunc(id)) * 7 + i * 5 + (i * i)) % FUTHARK.length])
 
 export const daysLate = (due, now = new Date()) => Math.max(1, Math.round((new Date(`${now.toISOString().slice(0, 10)}T00:00`) - new Date(`${due}T00:00`)) / 86_400_000))
-export const fmtDate = (d) => new Date(`${d.slice(0, 10)}T00:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
+export { date as fmtDate } from '../../mission.js'
 export const PATHS = {
   learn: { name: 'Wisdom', plain: 'Learn', place: 'The Well', blurb: 'Drink at the well and keep what you learn.' },
   apply: { name: 'Battle', plain: 'Apply', place: 'The Shield Wall', blurb: 'Stand in the line and put it to work.' },

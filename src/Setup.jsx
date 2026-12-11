@@ -1,11 +1,12 @@
 import { useState } from 'react'
-import { validateMission, countdown, money } from './mission.js'
+import { validateMission, countdown, money, short, localeOf, date as fmtDate } from './mission.js'
 import './setup.css'
 
 const CODES = ['USD', 'EUR', 'GBP', 'INR', 'JPY', 'CAD', 'AUD', 'CHF', 'CNY', 'SGD', 'AED', 'BRL', 'MXN', 'SEK', 'NZD']
-const fmtDate = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
 
 // First-run card and the mission-settings dialog body. `initial` is {name, target, deadline, currency}; saving reloads the page.
+const o = (v) => ({ currency: v.currency })
+
 export default function Setup({ initial, onCancel }) {
   const [f, setF] = useState({ ...initial, target: String(initial.target) })
   const [serverErrors, setServerErrors] = useState({})
@@ -52,7 +53,7 @@ export default function Setup({ initial, onCancel }) {
         <datalist id="setup-codes">{CODES.map((c) => <option key={c} value={c} />)}</datalist>
         {field('deadline', 'Deadline', { type: 'date' })}
         <p className="preview" aria-live="polite">
-          {ok ? `${money(value.target, true, value.currency)} by ${fmtDate(value.deadline)} · ${countdown(new Date(), value.deadline).days.toLocaleString()} days to go` : 'Fill in the fields to preview your mission.'}
+          {ok ? `${money(value.target, true, o(value))} by ${fmtDate(value.deadline, { locale: localeOf(value.currency) })} · ${countdown(new Date(), value.deadline).days.toLocaleString()} days to go · debt shows as ${short(-250_000, o(value))}` : 'Fill in the fields to preview your mission.'}
         </p>
         {fail && <p className="err" role="alert">{fail}</p>}
         <div className="actions">

@@ -215,8 +215,8 @@ function Hero({ m, say }) {
   const res = resolve(pace)
   const reached = milestones.filter((x) => x.reached).length
   const summary = latest
-    ? `Net worth ${money(latest.amount, false)} of ${money(MISSION.target, false)}, ${pct(progress)} of the way. ${reached} of 8 seals awakened. Resolve: ${res.label}. The Reckoning is ${MISSION.deadline}, ${countdown.days.toLocaleString()} days away.`
-    : `No net worth logged yet. The Reckoning is ${MISSION.deadline}, ${countdown.days.toLocaleString()} days away.`
+    ? `Net worth ${money(latest.amount, false)} of ${money(MISSION.target, false)}, ${pct(progress)} of the way. ${reached} of 8 seals awakened. Resolve: ${res.label}. The Reckoning is ${fmtDate(MISSION.deadline)}, ${countdown.days.toLocaleString()} days away.`
+    : `No net worth logged yet. The Reckoning is ${fmtDate(MISSION.deadline)}, ${countdown.days.toLocaleString()} days away.`
   return (
     <section className="hero panel flat" aria-labelledby="hero-h">
       <div className="hero-scene">
@@ -239,7 +239,7 @@ function Hero({ m, say }) {
           ) : <Spark m={m} />}
           <div className="plate p-reckon">
             <span className="eyebrow">The Reckoning</span>
-            <b className="date">{MISSION.deadline} · {countdown.days.toLocaleString()} days</b>
+            <b className="date">{fmtDate(MISSION.deadline)} · {countdown.days.toLocaleString()} days</b>
             <span className="sub">{countdown.years}y {countdown.restDays}d to go</span>
           </div>
         </div>
@@ -569,7 +569,7 @@ function Power({ m }) {
                       <td className="num">{money(s.amount, false)}</td>
                       <td>{sl ? <><Ic n="bolt" size={13} /> {sl.name}</> : <span className="muted"><Ic n="lock" size={13} /> Unkindled</span>}</td>
                       <td className="muted">{s.note || ''}</td>
-                      <td className="act"><button type="button" className="btn icon danger" aria-label={`Delete snapshot ${s.date}`} onClick={() => del(s)}><Ic n="trash" size={16} /></button></td>
+                      <td className="act"><button type="button" className="btn icon danger" aria-label={`Delete snapshot ${fmtDate(s.date)}`} onClick={() => del(s)}><Ic n="trash" size={16} /></button></td>
                     </tr>
                   )
                 })}
