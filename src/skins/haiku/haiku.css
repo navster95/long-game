@@ -1,0 +1,347 @@
+/* The Unfinished Cathedral. Every selector sits under .skin-haiku; keyframes are haiku-*.
+   Light is limestone in daylight, dark is the nave by candlelight. Both are set by the colour scheme. */
+
+.skin-haiku {
+  --hk-stone: #ece3cf;
+  --hk-stone-deep: #dccfb3;
+  --hk-card: #f7f1e2;
+  --hk-ink: #2b2317;
+  --hk-ink-2: #5a4c35;
+  --hk-line: #b9aa86;
+  --hk-accent: #2c3f7a;
+  --hk-on-accent: #ffffff;
+  --hk-gold: #7d5509;
+  --hk-good: #2f6a2a;
+  --hk-warn: #8f3510;
+  --hk-danger: #9b1c1c;
+  --hk-mortar: #6e5d40;
+  --hk-sky-top: #cddbe8;
+  --hk-sky-bot: #f3e9d2;
+  --hk-sun: #f2c14e;
+  --hk-nave: #d8c7a2;
+  --hk-side: #cbb992;
+  --hk-built: #e6d9b8;
+  --hk-blank: #ece6d2;
+  --hk-ground: #b9a67f;
+  --hk-course: #9c8a63;
+  --hk-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+
+  /* the shared pieces read these */
+  --accent: var(--hk-accent);
+  --text: var(--hk-ink);
+  --text-2: var(--hk-ink-2);
+  --text-3: #6d5f45;
+  --line: var(--hk-line);
+  --card: var(--hk-card);
+  --good: var(--hk-good);
+  --popover-shadow: 0 10px 24px -8px rgba(40, 28, 8, 0.45);
+  --books-ink: var(--hk-ink);
+  --books-muted: var(--hk-ink-2);
+  --books-surface: var(--hk-card);
+  --books-line: var(--hk-line);
+  --books-accent: var(--hk-accent);
+  --books-accent-ink: var(--hk-on-accent);
+  --books-danger: var(--hk-danger);
+  --books-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --books-display-font: var(--hk-serif);
+  --books-radius: 10px;
+  --books-shadow: 0 10px 22px -16px rgba(40, 28, 8, 0.5);
+
+  min-height: 100%;
+  padding: 0 0 80px; /* room for the skin switcher, bottom right */
+  background:
+    radial-gradient(120% 60% at 50% -10%, rgba(255, 252, 240, 0.7), transparent 60%),
+    var(--hk-stone);
+  color: var(--hk-ink);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow-x: hidden;
+}
+
+@media (prefers-color-scheme: dark) {
+  .skin-haiku {
+    --hk-stone: #17151d;
+    --hk-stone-deep: #26222f;
+    --hk-card: #1f1c27;
+    --hk-ink: #efe6d2;
+    --hk-ink-2: #c3b796;
+    --hk-line: #4d4558;
+    --hk-accent: #a9bbff;
+    --hk-on-accent: #111325;
+    --hk-gold: #e6bb63;
+    --hk-good: #a3dc92;
+    --hk-warn: #f2ad7d;
+    --hk-danger: #f29393;
+    --hk-mortar: #8f8270;
+    --hk-sky-top: #13152a;
+    --hk-sky-bot: #2a2238;
+    --hk-sun: #e9d28e;
+    --hk-nave: #3a3446;
+    --hk-side: #302b3b;
+    --hk-built: #46405a;
+    --hk-blank: #2d2a38;
+    --hk-ground: #2a2530;
+    --hk-course: #5f5870;
+    --text-3: #a79c80;
+    --popover-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.7);
+    --books-shadow: 0 10px 22px -16px rgba(0, 0, 0, 0.8);
+    background:
+      radial-gradient(120% 60% at 50% -10%, rgba(233, 200, 120, 0.09), transparent 60%),
+      var(--hk-stone);
+  }
+}
+
+.skin-haiku :focus-visible { outline: 3px solid var(--hk-gold); outline-offset: 2px; box-shadow: 0 0 0 5px var(--hk-stone); }
+.skin-haiku .hk-skip { position: absolute; left: -9999px; top: 8px; z-index: 1002; padding: 8px 12px; background: var(--hk-card); color: var(--hk-ink); border-radius: 8px; }
+.skin-haiku .hk-skip:focus { left: 12px; }
+.skin-haiku .hk-main:focus { outline: none; }
+
+.skin-haiku .hk-wrap { max-width: 1120px; margin: 0 auto; padding: 16px 20px 0; }
+.skin-haiku .hk-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-bottom: 12px; border-bottom: 1px solid var(--hk-line); }
+.skin-haiku .hk-brand { display: flex; flex-direction: column; min-width: 0; }
+.skin-haiku .hk-brand-cap { font: 600 11px/1.2 system-ui, sans-serif; letter-spacing: 0.18em; text-transform: uppercase; color: var(--hk-ink-2); overflow-wrap: anywhere; }
+.skin-haiku .hk-brand-t { font: 600 22px/1.15 var(--hk-serif); }
+.skin-haiku .hk-brand-t i { font-style: italic; font-weight: 500; color: var(--hk-accent); }
+.skin-haiku .hk-top nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.skin-haiku .hk-top nav button {
+  min-height: 38px; padding: 0 14px; border: 1px solid var(--hk-line); border-radius: 999px;
+  background: transparent; color: var(--hk-ink); font: 600 14px/1 system-ui, sans-serif;
+}
+.skin-haiku .hk-top nav button:hover { background: var(--hk-card); }
+.skin-haiku .hk-top nav button.on { background: var(--hk-ink); color: var(--hk-stone); border-color: var(--hk-ink); }
+
+.skin-haiku .hk-err {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px;
+  margin: 14px 0 0; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--hk-danger);
+  background: var(--hk-card); color: var(--hk-danger); font-weight: 600;
+}
+.skin-haiku .hk-main { padding-top: 4px; }
+.skin-haiku .hk-loading { padding: 40px 20px; font: italic 20px/1.4 var(--hk-serif); }
+
+.skin-haiku .hk-head { margin: 26px 0 18px; }
+.skin-haiku .hk-eyebrow { margin: 0 0 8px; font: 600 12px/1 system-ui, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: var(--hk-gold); }
+.skin-haiku .hk-head h1 { margin: 0; font: 500 clamp(30px, 5vw, 44px)/1.05 var(--hk-serif); letter-spacing: -0.01em; }
+.skin-haiku .hk-lede { margin: 10px 0 0; max-width: 60ch; font: italic 18px/1.45 var(--hk-serif); color: var(--hk-ink-2); }
+.skin-haiku .hk-quiet { margin: 6px 0 0; color: var(--hk-ink-2); }
+.skin-haiku .hk-warn { display: block; margin: 12px 0 0; color: var(--hk-warn); font-weight: 600; }
+.skin-haiku .hk-h2 { margin: 0 0 12px; font: 500 22px/1.2 var(--hk-serif); }
+.skin-haiku .hk-count { font: 600 12px/1.2 system-ui, sans-serif; letter-spacing: 0.04em; color: var(--hk-ink-2); white-space: nowrap; }
+
+.skin-haiku .hk-card {
+  margin-bottom: 16px; padding: 18px; background: var(--hk-card); border: 1px solid var(--hk-line);
+  border-radius: 4px 4px 14px 14px; box-shadow: 0 1px 0 rgba(40, 28, 8, 0.05), 0 12px 24px -20px rgba(40, 28, 8, 0.6);
+}
+
+/* buttons */
+.skin-haiku .hk-btn {
+  min-height: 38px; padding: 0 14px; border: 1px solid var(--hk-line); border-radius: 8px;
+  background: var(--hk-card); color: var(--hk-ink); font: 600 14px/1 system-ui, sans-serif; cursor: pointer;
+}
+.skin-haiku .hk-btn:hover { border-color: var(--hk-ink-2); }
+.skin-haiku .hk-btn.primary { background: var(--hk-accent); border-color: var(--hk-accent); color: var(--hk-on-accent); }
+.skin-haiku .hk-btn.primary:hover { filter: brightness(1.08); }
+.skin-haiku .hk-btn.danger { color: var(--hk-danger); border-color: var(--hk-danger); }
+.skin-haiku .hk-btn.ghost { background: transparent; border-color: transparent; color: var(--hk-ink-2); text-decoration: underline; text-underline-offset: 3px; }
+.skin-haiku .hk-btn.ghost:hover { color: var(--hk-ink); }
+.skin-haiku .hk-add button[type="submit"] { margin-top: 4px; }
+
+/* forms: labelled, 16px text so phones do not zoom */
+.skin-haiku .hk-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 14px; }
+.skin-haiku .hk-f { display: flex; flex-direction: column; gap: 6px; min-width: 0; font: 600 13px/1.2 system-ui, sans-serif; color: var(--hk-ink-2); }
+.skin-haiku .hk-f.wide { grid-column: 1 / -1; }
+.skin-haiku .hk-f input,
+.skin-haiku .hk-f select,
+.skin-haiku .hk-f textarea {
+  width: 100%; min-width: 0; min-height: 40px; padding: 8px 10px; border: 1px solid var(--hk-line); border-radius: 8px;
+  background: var(--hk-stone); color: var(--hk-ink); font: 16px/1.3 system-ui, sans-serif;
+}
+.skin-haiku .hk-f textarea { resize: vertical; }
+.skin-haiku .hk-f input[type="range"] { min-height: 0; padding: 0; accent-color: var(--hk-accent); }
+.skin-haiku .hk-progress-row { display: grid; grid-template-columns: minmax(0, 96px) minmax(0, 1fr); gap: 12px; align-items: center; }
+.skin-haiku .hk-add h2 { margin-top: 0; }
+
+/* quarry: bays of stones */
+.skin-haiku .hk-bay { margin: 28px 0 0; }
+.skin-haiku .hk-bay-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--hk-line); }
+.skin-haiku .hk-bay-h h2 { margin: 0; font: 500 24px/1.1 var(--hk-serif); }
+.skin-haiku .hk-bay-h p { flex: 1 1 260px; margin: 0; font: italic 16px/1.4 var(--hk-serif); color: var(--hk-ink-2); }
+.skin-haiku .hk-stones { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.skin-haiku .hk-stone-row {
+  display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 4px 14px; align-items: start;
+  padding: 14px; border: 1px dashed var(--hk-line); border-radius: 12px; background: var(--hk-stone);
+}
+.skin-haiku .hk-stone-row.done { border-style: solid; background: var(--hk-card); }
+.skin-haiku .hk-stone-row > .hk-stone { grid-row: span 2; margin-top: 4px; }
+.skin-haiku .hk-stone-main { min-width: 0; }
+.skin-haiku .hk-stone-t { margin: 0; font: 600 17px/1.3 system-ui, sans-serif; overflow-wrap: anywhere; }
+.skin-haiku .hk-stone-row.done .hk-stone-t { color: var(--hk-ink-2); }
+.skin-haiku .hk-stone-meta { margin: 2px 0 0; font-size: 14px; color: var(--hk-ink-2); }
+.skin-haiku .hk-stone-notes { margin: 6px 0 0; font: italic 15px/1.45 var(--hk-serif); color: var(--hk-ink-2); white-space: pre-line; overflow-wrap: anywhere; }
+.skin-haiku .hk-stone-acts { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.skin-haiku .hk-stone-edit { grid-column: 1 / -1; margin-top: 12px; padding-top: 14px; border-top: 1px solid var(--hk-line); }
+.skin-haiku .hk-stone-edit .hk-btn.primary { margin-top: 4px; }
+
+/* stone glyphs: the fill rises with progress; a keystone is gold */
+.skin-haiku .hk-stone { display: block; overflow: visible; }
+.skin-haiku .hk-stone-shape { fill: var(--hk-stone-deep); stroke: var(--hk-mortar); stroke-width: 1.2; stroke-linejoin: round; }
+.skin-haiku .hk-stone-fill { fill: var(--hk-accent); opacity: 0.8; }
+.skin-haiku .hk-stone.st-keystone .hk-stone-shape { fill: #e6b84f; stroke: #6b4a0c; }
+.skin-haiku .hk-stone.st-keystone .hk-stone-fill { fill: #b07f1a; opacity: 1; }
+.skin-haiku .hk-stone.st-dressed .hk-stone-fill { opacity: 1; }
+
+/* survey: arched panels, like the openings of a nave */
+.skin-haiku .hk-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin-top: 6px; }
+.skin-haiku .hk-panel { margin: 0; padding: 30px 20px 20px; border-radius: 999px 999px 14px 14px / 90px 90px 14px 14px; }
+.skin-haiku .hk-panel.k-overdue h2 { color: var(--hk-warn); }
+.skin-haiku .hk-panel h2 { margin: 0 0 4px; font: 500 22px/1.2 var(--hk-serif); display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.skin-haiku .hk-plain { display: grid; gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; }
+.skin-haiku .hk-plain li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+.skin-haiku .hk-plain-main { min-width: 0; }
+.skin-haiku .hk-plain-main p { margin: 0; }
+
+/* ledger */
+.skin-haiku .hk-chartbox { padding: 12px; overflow: hidden; }
+.skin-haiku .hk-chartbox svg { display: block; width: 100%; height: auto; max-width: 100%; }
+/* position: relative makes this wrapper the containing block for the visually hidden .sr header label.
+   Without it, that label (absolute, from the global .sr rule) sits against the page and widens the document. */
+.skin-haiku .hk-tablewrap { position: relative; max-width: 100%; overflow-x: auto; margin: 0 -6px; padding: 0 6px; }
+.skin-haiku .hk-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 15px; }
+.skin-haiku .hk-table th,
+.skin-haiku .hk-table td { padding: 10px 8px; border-bottom: 1px solid var(--hk-line); text-align: left; vertical-align: top; }
+.skin-haiku .hk-table th { font: 600 12px/1.2 system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--hk-ink-2); }
+.skin-haiku .hk-table td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; }
+.skin-haiku .hk-table td.act { text-align: right; white-space: nowrap; }
+.skin-haiku .hk-table .up { color: var(--hk-good); font-weight: 600; }
+.skin-haiku .hk-table .down { color: var(--hk-warn); font-weight: 600; }
+.skin-haiku .hk-sub { font-size: 13px; color: var(--hk-ink-2); }
+
+/* nave: the hero and the facts */
+.skin-haiku .hk-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; margin-top: 4px; }
+.skin-haiku .hk-figure {
+  margin: 0; padding: 12px 12px 14px; overflow: hidden; border: 1px solid var(--hk-line); border-radius: 16px;
+  background: linear-gradient(180deg, var(--hk-sky-top), var(--hk-sky-bot));
+}
+.skin-haiku .hk-figure figcaption { margin-top: 6px; font: 17px/1.4 var(--hk-serif); text-align: center; }
+.skin-haiku .hk-svg { display: block; width: 100%; max-width: 360px; height: auto; margin: 0 auto; }
+.skin-haiku .hk-facts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.skin-haiku .hk-fact { min-width: 0; padding: 14px; border: 1px solid var(--hk-line); border-radius: 12px; background: var(--hk-card); }
+.skin-haiku .hk-fact p { margin: 0; font: 17px/1.4 var(--hk-serif); overflow-wrap: anywhere; }
+.skin-haiku .hk-fact-k { display: block; margin-bottom: 6px; font: 600 12px/1.2 system-ui, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: var(--hk-ink-2); }
+.skin-haiku .hk-fact-v { display: block; margin-bottom: 4px; font: 500 26px/1.1 var(--hk-serif); font-variant-numeric: lining-nums; }
+.skin-haiku .hk-tone-good { color: var(--hk-good); }
+.skin-haiku .hk-tone-warn { color: var(--hk-warn); }
+.skin-haiku .hk-tone-quiet { color: var(--hk-ink-2); }
+
+.skin-haiku .hk-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-top: 22px; }
+.skin-haiku .hk-two > .hk-card { margin-bottom: 0; }
+.skin-haiku .hk-windows { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; }
+.skin-haiku .hk-windows li {
+  display: grid; justify-items: center; gap: 4px; padding: 10px 6px; text-align: center;
+  border: 1px dashed var(--hk-line); border-radius: 10px; font-size: 14px; color: var(--hk-ink-2);
+}
+.skin-haiku .hk-windows li strong { font: 600 20px/1.1 var(--hk-serif); color: var(--hk-ink); }
+.skin-haiku .hk-windows li.lit { border-style: solid; color: var(--hk-ink); }
+.skin-haiku .hk-pane {
+  display: block; width: 34px; height: 46px; border: 2px solid var(--hk-mortar); border-radius: 17px 17px 3px 3px;
+  background: var(--hk-blank); margin-bottom: 4px;
+}
+.skin-haiku .hk-windows li.lit .hk-pane { background: var(--glass); border-color: #3a2e1b; box-shadow: 0 0 12px -2px var(--glass); animation: haiku-glow 3.6s ease-in-out infinite alternate; }
+
+/* candles: one per whole year left */
+.skin-haiku .hk-candles { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; min-height: 40px; margin-top: 8px; }
+.skin-haiku .hk-candle { position: relative; width: 9px; height: 28px; border: 1px solid var(--hk-line); border-radius: 2px; background: #f6eedb; }
+.skin-haiku .hk-candle b {
+  position: absolute; left: 50%; top: -11px; width: 7px; height: 10px; margin-left: -3.5px;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(circle at 50% 70%, #fff6c8 25%, #f2a83a 65%, rgba(242, 168, 58, 0) 100%);
+  animation: haiku-flame 1.8s ease-in-out infinite alternate;
+}
+.skin-haiku .hk-candle-more { font: 600 13px/1 system-ui, sans-serif; color: var(--hk-ink-2); }
+
+/* the building: built stone is solid, the planned rest is a dashed outline */
+.skin-haiku .hk-sky { fill: none; }
+.skin-haiku .hk-sun { fill: var(--hk-sun); opacity: 0.9; }
+.skin-haiku .hk-ground { fill: var(--hk-ground); }
+.skin-haiku .hk-nave { fill: var(--hk-nave); stroke: var(--hk-mortar); stroke-width: 1.5; stroke-linejoin: round; }
+.skin-haiku .hk-side { fill: var(--hk-side); stroke: var(--hk-mortar); stroke-width: 1.5; stroke-linejoin: round; }
+.skin-haiku .hk-buttress { fill: none; stroke: var(--hk-mortar); stroke-width: 3; stroke-linecap: round; opacity: 0.8; }
+.skin-haiku .hk-plan { fill: none; stroke: var(--hk-mortar); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.skin-haiku .hk-built { fill: var(--hk-built); stroke: var(--hk-mortar); stroke-width: 1.5; }
+.skin-haiku .hk-course { fill: none; stroke: var(--hk-course); stroke-width: 1; }
+.skin-haiku .hk-spire { fill: none; stroke: var(--hk-mortar); stroke-width: 1.5; stroke-dasharray: 5 5; stroke-linejoin: round; }
+.skin-haiku .hk-spire.done { fill: var(--hk-built); stroke-dasharray: none; }
+.skin-haiku .hk-glass { fill: var(--hk-blank); stroke: var(--hk-mortar); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.skin-haiku .hk-glass.lit { fill: var(--glass); stroke: #3a2e1b; stroke-dasharray: none; animation: haiku-glow 3.6s ease-in-out infinite alternate; }
+.skin-haiku .hk-scaffold path { fill: none; stroke: #8a6a2e; stroke-width: 2; stroke-linecap: round; }
+.skin-haiku .hk-gargoyle path { fill: var(--hk-mortar); }
+.skin-haiku .hk-eye { fill: var(--hk-card); }
+.skin-haiku .hk-bird { fill: none; stroke: var(--hk-ink-2); stroke-width: 1.6; stroke-linecap: round; animation: haiku-fly 19s linear infinite; }
+.skin-haiku .hk-bird.b2 { animation-delay: -7s; animation-duration: 23s; }
+.skin-haiku .hk-bird.b3 { animation-delay: -13s; animation-duration: 17s; }
+.skin-haiku .hk-swallows { transform: translateY(20px); }
+
+/* windows, candles and birds are the only things that move on their own */
+@keyframes haiku-glow {
+  from { filter: brightness(1); }
+  to { filter: brightness(1.3) saturate(1.2); }
+}
+@keyframes haiku-flame {
+  from { transform: scale(1, 1); }
+  to { transform: scale(0.85, 1.12); }
+}
+@keyframes haiku-fly {
+  from { transform: translate(-30px, 30px); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  to { transform: translate(340px, 4px); opacity: 0; }
+}
+@keyframes haiku-toll {
+  from { opacity: 0; transform: translate(-50%, -40%); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+/* the easter egg: a note found in the foundations */
+.skin-haiku .hk-egg {
+  position: fixed; left: 50%; top: 50%; z-index: 1001; transform: translate(-50%, -50%);
+  width: min(360px, calc(100vw - 32px)); padding: 36px 24px 22px; text-align: center;
+  background: #1c1a24; color: #f3ead6; border: 1px solid #e1b24a;
+  border-radius: 180px 180px 16px 16px / 70px 70px 16px 16px; box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.7);
+  animation: haiku-toll 0.9s ease-out both;
+}
+.skin-haiku .hk-egg .hk-egg-k { margin: 0; font: 600 11px/1.2 system-ui, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: #e1b24a; }
+.skin-haiku .hk-egg .hk-egg-q { margin: 12px 0; font: italic 500 23px/1.3 var(--hk-serif); }
+.skin-haiku .hk-egg .hk-quiet { color: #cbbf9f; font-size: 15px; }
+.skin-haiku .hk-egg .hk-btn { margin-top: 14px; background: #e1b24a; border-color: #e1b24a; color: #1c1a24; }
+
+/* footer and the mason's mark (the egg trigger) */
+.skin-haiku .hk-foot {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
+  margin-top: 32px; padding-top: 14px; border-top: 1px solid var(--hk-line);
+  font: italic 15px/1.4 var(--hk-serif); color: var(--hk-ink-2);
+}
+.skin-haiku .hk-foot p { margin: 0; }
+.skin-haiku .hk-mark { display: inline-flex; padding: 6px; color: var(--hk-ink-2); cursor: default; user-select: none; }
+
+/* Books keeps its own markup; the cathedral sets its type and colours */
+.skin-haiku .books .bk-h1,
+.skin-haiku .books h1 { font: 500 clamp(30px, 5vw, 44px)/1.05 var(--hk-serif); letter-spacing: -0.01em; }
+.skin-haiku .books .bk-eyebrow { color: var(--hk-gold); }
+
+@media (max-width: 860px) {
+  .skin-haiku .hk-two { grid-template-columns: minmax(0, 1fr); }
+  .skin-haiku .hk-hero { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .skin-haiku .hk-wrap { padding: 12px 14px 0; }
+  .skin-haiku .hk-facts { grid-template-columns: minmax(0, 1fr); }
+  .skin-haiku .hk-panels { grid-template-columns: minmax(0, 1fr); }
+  .skin-haiku .hk-top nav { width: 100%; }
+  .skin-haiku .hk-top nav button { flex: 1 1 auto; padding: 0 10px; }
+  .skin-haiku .hk-stone-acts .hk-btn { min-height: 40px; }
+  .skin-haiku .hk-progress-row { grid-template-columns: minmax(0, 1fr); }
+  .skin-haiku .hk-card { padding: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skin-haiku *, .skin-haiku *::before, .skin-haiku *::after { animation: none !important; transition: none !important; }
+  .skin-haiku .hk-bird { display: none; }
+}

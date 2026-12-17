@@ -15,6 +15,11 @@ import Blade from './skins/blade/Blade.jsx'
 import Shinobi from './skins/shinobi/Shinobi.jsx'
 import Storm from './skins/storm/Storm.jsx'
 import Garden from './skins/garden/Garden.jsx'
+import Fable from './skins/fable/Fable.jsx'
+import Fable2 from './skins/fable2/Fable2.jsx'
+import Haiku from './skins/haiku/Haiku.jsx'
+import Qwen from './skins/qwen/Qwen.jsx'
+import Sonnet from './skins/sonnet/Sonnet.jsx'
 
 // A skin is a component that takes the whole useMission() result as `m` and renders a complete app.
 // SKINS and GROUPS are the only registration: skin builders must not edit this file.
@@ -32,8 +37,13 @@ const SKINS = {
   shinobi: { label: 'Hidden Village', Skin: Shinobi },
   storm: { label: 'Storm Avenger', Skin: Storm },
   garden: { label: 'Botanical Garden', Skin: Garden },
+  fable: { label: 'The Long Note', Skin: Fable },
+  fable2: { label: 'One Small Push', Skin: Fable2 },
+  haiku: { label: 'The Unfinished Cathedral', Skin: Haiku },
+  qwen: { label: 'Deep Time', Skin: Qwen },
+  sonnet: { label: 'Deep Strata', Skin: Sonnet },
 }
-const GROUPS = [['Originals', ['voyage', 'quest', 'heist']], ['Anime', ['shonen', 'mecha', 'seafarer', 'blade', 'shinobi', 'storm']], ['Games', ['fighter']], ['Mythology', ['norse', 'olympus']], ['Lifestyle', ['garden']]]
+const GROUPS = [['Originals', ['voyage', 'quest', 'heist']], ['Anime', ['shonen', 'mecha', 'seafarer', 'blade', 'shinobi', 'storm']], ['Games', ['fighter']], ['Mythology', ['norse', 'olympus']], ['Lifestyle', ['garden']], ['Model comparison', ['haiku', 'sonnet', 'qwen', 'fable', 'fable2']]]
 const KEY = 'mission-skin'
 
 export default function App() {

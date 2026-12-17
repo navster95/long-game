@@ -9,7 +9,7 @@
 
 *Compound interest is patient. Now your dashboard can be too.*
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-FFB627?style=for-the-badge)](LICENSE) [![Node](https://img.shields.io/badge/node-%E2%89%A522.13-3B2FA0?style=for-the-badge&logo=nodedotjs&logoColor=white)](#-quick-start) [![Data](https://img.shields.io/badge/data-100%25%20local-2E9E6B?style=for-the-badge)](#-your-data-stays-home) [![Themes](https://img.shields.io/badge/themes-13-FF5E5B?style=for-the-badge)](#-13-themes)
+[![License: MIT](https://img.shields.io/badge/license-MIT-FFB627?style=for-the-badge)](LICENSE) [![Node](https://img.shields.io/badge/node-%E2%89%A522.13-3B2FA0?style=for-the-badge&logo=nodedotjs&logoColor=white)](#-quick-start) [![Data](https://img.shields.io/badge/data-100%25%20local-2E9E6B?style=for-the-badge)](#-your-data-stays-home) [![Themes](https://img.shields.io/badge/themes-18-FF5E5B?style=for-the-badge)](#-18-themes)
 
 <br>
 
@@ -27,7 +27,7 @@
 - **A reading list** you order by drag and drop, with labels for what each book is for.
 - **Any target, any currency**, including INR with lakh/crore.
 
-## 🎨 13 themes
+## 🎨 18 themes
 
 Same data, very different vibes. Switch anytime from the dropdown in the corner.
 
@@ -36,7 +36,8 @@ Same data, very different vibes. Switch anytime from the dropdown in the corner.
 <tr><td align="center"><img src="docs/screenshots/shonen.jpg" width="260" alt="Training Arc"><br><b>Training Arc</b></td><td align="center"><img src="docs/screenshots/mecha.jpg" width="260" alt="Mecha Launch"><br><b>Mecha Launch</b></td><td align="center"><img src="docs/screenshots/seafarer.jpg" width="260" alt="Grand Voyage"><br><b>Grand Voyage</b></td></tr>
 <tr><td align="center"><img src="docs/screenshots/blade.jpg" width="260" alt="Way of the Blade"><br><b>Way of the Blade</b></td><td align="center"><img src="docs/screenshots/shinobi.jpg" width="260" alt="Hidden Village"><br><b>Hidden Village</b></td><td align="center"><img src="docs/screenshots/storm.jpg" width="260" alt="Storm Avenger"><br><b>Storm Avenger</b></td></tr>
 <tr><td align="center"><img src="docs/screenshots/fighter.jpg" width="260" alt="Arcade Fighter"><br><b>Arcade Fighter</b></td><td align="center"><img src="docs/screenshots/norse.jpg" width="260" alt="Yggdrasil"><br><b>Yggdrasil</b></td><td align="center"><img src="docs/screenshots/olympus.jpg" width="260" alt="Olympus"><br><b>Olympus</b></td></tr>
-<tr><td align="center"><img src="docs/screenshots/garden.jpg" width="260" alt="Botanical Garden"><br><b>Botanical Garden</b></td></tr>
+<tr><td align="center"><img src="docs/screenshots/garden.jpg" width="260" alt="Botanical Garden"><br><b>Botanical Garden</b></td><td align="center"><img src="docs/screenshots/haiku.jpg" width="260" alt="The Unfinished Cathedral"><br><b>The Unfinished Cathedral</b></td><td align="center"><img src="docs/screenshots/sonnet.jpg" width="260" alt="Deep Strata"><br><b>Deep Strata</b></td></tr>
+<tr><td align="center"><img src="docs/screenshots/qwen.jpg" width="260" alt="Deep Time"><br><b>Deep Time</b></td><td align="center"><img src="docs/screenshots/fable.jpg" width="260" alt="The Long Note"><br><b>The Long Note</b></td><td align="center"><img src="docs/screenshots/fable2.jpg" width="260" alt="One Small Push"><br><b>One Small Push</b></td></tr>
 </table>
 
 > Some themes hide secrets. Try clicking things three times.

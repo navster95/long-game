@@ -1,6 +1,6 @@
 {
   "name": "long-game",
-  "description": "A local-first goal and net-worth tracker with 13 switchable themes. Your data stays in a SQLite file on your machine.",
+  "description": "A local-first goal and net-worth tracker with 18 switchable themes. Your data stays in a SQLite file on your machine.",
   "private": true,
   "version": "1.0.0",
   "engines": {
